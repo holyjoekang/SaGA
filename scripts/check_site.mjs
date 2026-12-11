@@ -1,0 +1,39 @@
+// Render public routes and exercise meaningful catalogue edge cases without a browser.
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+const root=path.resolve(import.meta.dirname,'../web/dist');
+const records=JSON.parse(fs.readFileSync(path.join(root,'data.json'),'utf8')).items;
+const photoSources=JSON.parse(fs.readFileSync(path.join(root,'assets-sources.json'),'utf8'));
+const source=fs.readFileSync(path.join(root,'app.js'),'utf8');
+const stub={addEventListener(){},setAttribute(){},removeAttribute(){},classList:{remove(){},toggle(){}}};
+const ctx=vm.createContext({document:{querySelector:()=>stub,addEventListener(){}},window:{},location:{hash:''},URLSearchParams,fetch:()=>new Promise(()=>{}),console});
+vm.runInContext(source,ctx);
+ctx.records=records;ctx.photoSources=photoSources;
+vm.runInContext('items=records;assets=photoSources',ctx);
+const evaluate=expression=>vm.runInContext(expression,ctx);
+const render=expression=>{const h=evaluate(expression);assert(h.includes('<'));assert(!h.includes('undefined'));return h;};
+for(const e of ['home()','about()','coursesPage()','peoplePage()','credits()','eventsPage(new URLSearchParams())','library(new URLSearchParams())','missing()'])render(e);
+for(const id of records.map(x=>x.id)){ctx.recordId=id;render('resource(recordId)');}
+for(const id of ['oh','lee','baek'])render(`personDetail('${id}')`);
+for(const id of ['saga','sarang','nepes'])render(`organizationDetail('${id}')`);
+for(const e of evaluate('events.map(e=>e.id)')){ctx.eventId=e;render('eventDetail(eventId)');}
+assert(render("library(new URLSearchParams({q:'이병구'}))").includes('네패스'));
+assert(render("library(new URLSearchParams({q:'존재하지않는자료zzz'}))").includes('조건에 맞는 자료가 없습니다'));
+const combined=render("library(new URLSearchParams({type:'교회 뉴스룸',year:'2024',q:'입학'}))");
+assert(combined.includes('church_3815'));assert(!combined.includes('church_3938'));
+assert(render("library(new URLSearchParams({q:'<script>alert(1)</script>'}))").includes('&lt;script&gt;'));assert(!render("library(new URLSearchParams({q:'<script>alert(1)</script>'}))").includes('<script>'));
+assert(render("eventsPage(new URLSearchParams({kind:'졸업',year:'2026'}))").includes('등록 행사가 없습니다'));
+assert(render("library(new URLSearchParams({page:'999'}))").includes('aria-current="page"'));
+const ids=new Set(records.map(r=>r.id));assert.equal(ids.size,185);
+for(const p of evaluate('people'))for(const id of p.sources)assert(ids.has(id),id);
+for(const e of evaluate('events'))for(const id of e.sources)assert(ids.has(id),id);
+for(const r of records){assert(/^https?:\/\//.test(r.url));for(const n of r.people)assert(evaluate('people.map(p=>p.name)').includes(n));}
+for(const a of photoSources){assert(fs.existsSync(path.join(root,a.file)));assert(a.source.startsWith('https://'));}
+const allHtml=['home()','about()','coursesPage()','peoplePage()','credits()','eventsPage(new URLSearchParams())','eventDetail("graduation-2022")',...records.map(r=>`resource(${JSON.stringify(r.id)})`)].map(render).join('');
+for(const match of allHtml.matchAll(/src="(assets\/[^"]+)"/g))assert(fs.existsSync(path.join(root,match[1])),match[1]);
+assert(!allHtml.includes('내 서재'));assert(!allHtml.includes('한옥'));
+assert.equal(evaluate('events.find(e=>e.id==="opening-2021").date'),'2021.03.06');
+assert.equal(evaluate('events.find(e=>e.id==="admission-2026").dateLabel'),'뉴스룸 게시일');
+console.log('PASS: all 185 resource pages, 9 events, 3 people, 3 organizations; combined filters, empty results, pagination, escaping, source references and assets. Browser layout remains unverified.');
