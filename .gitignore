@@ -1,0 +1,14 @@
+# Private source material and login/session state must stay local.
+.env
+.env.*
+!.env.example
+.private/
+private-data/
+raw-private/
+browser-profile/
+storage-state*.json
+auth-state*.json
+*.har
+__pycache__/
+*.py[cod]
+.DS_Store
