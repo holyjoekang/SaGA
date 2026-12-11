@@ -2,12 +2,14 @@
   "project_id": "appgprj_6b1c86698ae48191b194bf6fbe29095c",
   "url": "https://saga-spiritual-academy.sereneolive33.chatgpt.site",
   "status": "succeeded",
-  "audience": "owner-private",
-  "version_id": "appgprj_6b1c86698ae48191b194bf6fbe29095c~appgver_4e9886668d3c8191adb3f9f8403e2248",
-  "deployment_id": "appgdep_6b1c8891e8508191a021610c2dc676c1",
-  "sites_source_commit": "bd08a23e91131b503353859d1679d4ef5f19eb32",
-  "verified_at": "2026-12-11T23:34:52.927900+00:00",
+  "audience": "public",
+  "version_id": "appgprj_6b1c86698ae48191b194bf6fbe29095c~appgver_4a43f81d68448191933a4301e17ff544",
+  "deployment_id": "appgdep_6b1c8bc73974819195d8b54d05ed2584",
+  "sites_source_commit": "8927ae3730115b5185ec0717b2db9181d7729c7c",
+  "verified_at": "2026-12-11T23:48:33.147761+00:00",
   "source_repository": "https://github.com/holyjoekang/SaGA",
   "deployment_root": "web/dist",
-  "browser_qa": "unverified: managed preview relay readiness timeout"
+  "browser_qa": "unverified: managed preview relay readiness timeout",
+  "access_verified_at": "2026-12-11T23:48:44.372963+00:00",
+  "access_revision": 2
 }

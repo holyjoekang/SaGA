@@ -36,4 +36,30 @@ for(const match of allHtml.matchAll(/src="(assets\/[^"]+)"/g))assert(fs.existsSy
 assert(!allHtml.includes('내 서재'));assert(!allHtml.includes('한옥'));
 assert.equal(evaluate('events.find(e=>e.id==="opening-2021").date'),'2021.03.06');
 assert.equal(evaluate('events.find(e=>e.id==="admission-2026").dateLabel'),'뉴스룸 게시일');
-console.log('PASS: all 185 resource pages, 9 events, 3 people, 3 organizations; combined filters, empty results, pagination, escaping, source references and assets. Browser layout remains unverified.');
+// A matrix cell must lead to the same count in the filtered catalogue.
+const matrix=evaluate('matrixData(items)');
+assert.equal(matrix.total,records.length);
+assert.equal(matrix.rows.reduce((n,r)=>n+r.total,0),records.length);
+assert.equal(matrix.rows.at(-1).year,'미표시');
+assert.equal(matrix.unclassified,records.filter(r=>!r.courses.length).length);
+assert(render('home()').includes('연도 × 교육과정 자료 현황'));
+assert(render('overview(new URLSearchParams())').includes('게시연도 미표시'));
+for(const type of evaluate('kinds')) {
+ ctx.matrixType=type;
+ const html=render('matrixView(matrixType)');
+ const expected=records.filter(r=>type==='전체'||evaluate(`shortKind(${JSON.stringify(r)})`)===type).length;
+ assert.equal(evaluate('matrixData(items,matrixType).total'),expected);
+ for(const match of html.matchAll(/class="matrix-count [^"]+" href="([^"]+)"[^>]*>(\d+)/g)) {
+  ctx.matrixParams=new URLSearchParams(match[1].split('?')[1]);
+  const result=render('library(matrixParams)');
+  const count=Number(result.match(/검색 결과 <span>(\d+)<\/span>/)[1]);
+  assert.equal(count,Number(match[2]),match[1]);
+ }
+}
+ctx.fixture=[{id:'a',year:'2026',courses:['예배','제자훈련'],category:'SaGA 소식지'},{id:'b',year:'미표시',courses:[],category:'SaGA 영상 게시물'}];
+const fixtureMatrix=evaluate('matrixData(fixture)');
+assert.equal(fixtureMatrix.total,2);assert.equal(fixtureMatrix.counts[0],1);assert.equal(fixtureMatrix.counts[1],1);assert.equal(fixtureMatrix.unclassified,1);
+assert.equal(evaluate('matrixData([...fixture,fixture[0]]).total'),2);
+assert(render("overview(new URLSearchParams({type:'<script>'}))").includes('전체 자료 유형'));
+assert(!render("matrixView('언론보도')").includes('aria-label="등록 자료 없음" href='));
+console.log('PASS: public pages, searches, source references and assets; matrix unique totals, missing years, multi-course memberships, all six type filters and every nonzero cell link match catalogue results.');
