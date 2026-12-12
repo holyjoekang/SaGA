@@ -34,3 +34,10 @@
 - 변경 전 커밋을 기준으로 `python3 scripts/check_repository.py --base <SHA>`를 실행한다. 이 명령은 작업 트리 내용도 검사하므로 커밋 전에도 실행할 수 있다.
 - 작업 규모에 맞는 검증만 수행하고 실제 결과를 `readmd.md`에 남긴다.
 - 사용자에게 반영 브랜치/커밋, 핵심 변경, 검증, 남은 제약을 간결하게 보고한다.
+
+## 기본 배포 대상 (2026-12-12 사용자 지정)
+
+- 앞으로 기본 공개 주소는 **https://holyjoekang.github.io/SaGA/** 이다.
+- `main` 반영 → `.github/workflows/pages.yml` → `web/dist/` GitHub Pages 배포를 사용한다.
+- 사용자가 다시 요청하기 전에는 Sites/chatgpt.site에 추가 배포하지 않는다. 기존 사이트 삭제·공개 설정 변경은 별도 지시 없이 수행하지 않는다.
+- GitHub Actions 결과와 공개 응답을 확인하고 성공·제약을 `readmd.md`에 기록한다.

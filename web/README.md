@@ -27,7 +27,11 @@ python3 scripts/check_repository.py --base <변경전-SHA>
 
 Node 검사에는 실제 브라우저 엔진이 없다. 화면·키보드·모바일 검증을 대체하지 않는다. GitHub Actions는 데이터·이력과 사이트 검사를 실행한다.
 
-호스팅 디렉터리는 `dist/`다. Sites 배포에서는 이 폴더와 해당 Site ID를 선언하는 `.openai/hosting.json`을 사용한다. GitHub 저장소를 프로젝트의 소스 기준으로 유지하며, 별도 Sites 소스 저장소는 배포용이다.
+호스팅 디렉터리는 `dist/`다.
+
+**GitHub Pages**: `.github/workflows/pages.yml`이 `main`의 `web/**` 등 사이트 관련 변경 시(또는 수동 실행 시) 데이터 재생성 일치·문법·사이트 검사를 통과한 `web/dist/`만 업로드하여 https://holyjoekang.github.io/SaGA/ 에 배포한다. 저장소 Settings → Pages → Build and deployment의 Source가 **GitHub Actions**여야 한다. 모든 경로가 상대 경로·해시 URL이므로 `/SaGA/` 하위 경로에서 동작한다. 저장소 루트나 `docs/`·`SaGA AX/` 등 다른 폴더는 Pages에 올리지 않는다.
+
+Sites 배포에서는 이 폴더와 해당 Site ID를 선언하는 `.openai/hosting.json`을 사용한다. GitHub 저장소를 프로젝트의 소스 기준으로 유지하며, 별도 Sites 소스 저장소는 배포용이다.
 
 ## 연도 × 교육과정 현황표
 
@@ -51,3 +55,7 @@ Node 검사에는 실제 브라우저 엔진이 없다. 화면·키보드·모�
 - 외부 공개 게시물의 연도×과정 현황표(185건)와 새 예배 본문(12건)은 집계 범위를 구분한다. 통합검색은 예배 본문 검색 결과를 별도 표시한다.
 
 자세한 공개 면 목록·제약은 `docs/planning/06-ceremony-publication.md`를 확인한다. EXIF GPS를 포함한 사진 메타데이터, 공유 토큰, 학생 전체 명단은 배포하지 않는다.
+
+## 기본 배포 정책
+
+사용자 지정 기본 주소는 https://holyjoekang.github.io/SaGA/ 이다. 이후 작업은 GitHub Pages로 배포하고 Sites에는 추가 게시하지 않는다. 기존 Sites 배포 정보는 `deployment.json`의 `legacy_sites`에 보존한다. Pages 성공 상태는 실제 Actions와 공개 응답 확인 후 갱신한다.

@@ -1,16 +1,27 @@
 {
-  "project_id": "appgprj_6b1c86698ae48191b194bf6fbe29095c",
-  "url": "https://saga-spiritual-academy.sereneolive33.chatgpt.site",
-  "status": "succeeded",
+  "provider": "github-pages",
+  "url": "https://holyjoekang.github.io/SaGA/",
+  "status": "pending",
   "audience": "public",
-  "version_id": "appgprj_6b1c86698ae48191b194bf6fbe29095c~appgver_c52f1a6360c881919c4169c96ad172f1",
-  "deployment_id": "appgdep_6b1c967aa3f8819199ac78a410858bf7",
-  "sites_source_commit": "479f98fbe532723a93c3f84734913a23a44bb8a1",
-  "verified_at": "2026-12-12T00:34:41.926984+00:00",
   "source_repository": "https://github.com/holyjoekang/SaGA",
+  "branch": "main",
+  "workflow": ".github/workflows/pages.yml",
   "deployment_root": "web/dist",
-  "browser_qa": "unverified: managed preview relay readiness timeout",
-  "access_verified_at": "2026-12-11T23:48:44.372963+00:00",
-  "access_revision": 2,
-  "version_number": 3
+  "policy": "GitHub Pages is the primary deployment target. Do not publish to Sites unless the user explicitly changes this choice.",
+  "legacy_sites": {
+    "project_id": "appgprj_6b1c86698ae48191b194bf6fbe29095c",
+    "url": "https://saga-spiritual-academy.sereneolive33.chatgpt.site",
+    "status": "succeeded",
+    "audience": "public",
+    "version_id": "appgprj_6b1c86698ae48191b194bf6fbe29095c~appgver_04c849e0593481918a205f908d63124f",
+    "deployment_id": "appgdep_6b1c974da4f8819184c0c72aea3b169c",
+    "sites_source_commit": "7b09b085e861ac6cead2be2ec99a21e803bcc3ab",
+    "verified_at": "2026-12-12T00:37:44.125463+00:00",
+    "source_repository": "https://github.com/holyjoekang/SaGA",
+    "deployment_root": "web/dist",
+    "browser_qa": "unverified: managed preview relay readiness timeout",
+    "access_verified_at": "2026-12-11T23:48:44.372963+00:00",
+    "access_revision": 2,
+    "version_number": 4
+  }
 }
