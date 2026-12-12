@@ -1,9 +1,10 @@
-"""Render reviewed public graduation PDFs faithfully; never read private originals.
+"""Render reviewed public ceremony PDFs faithfully; never read private originals.
 Run manually after PDF review: python3 scripts/render_ceremony_pages.py
+Optional positional ceremony IDs limit regeneration to those records.
 Dependencies: PyMuPDF and Pillow. The normal site build uses the checked-in images.
 """
 from pathlib import Path
-import concurrent.futures,hashlib,json
+import argparse,concurrent.futures,hashlib,json
 import fitz
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
@@ -25,13 +26,19 @@ def render(record):
    # Lossless format conversion preserves every rendered RGB pixel.
    assert Image.open(out).convert('RGB').tobytes()==img.tobytes()
    titles=list(dict.fromkeys(s['title'] for s in record['sections'] if s.get('pdfPage')==i+1))
-   title=' · '.join(titles) if titles else '표지' if i==0 else '비전과 목차'
+   title=record.get('originalPageTitles',{}).get(str(i+1)) or (' · '.join(titles) if titles else '표지' if i==0 else '비전과 목차')
    pages.append(dict(file=out.relative_to(DIST).as_posix(),page=i+1,sourcePage=pdf['sourcePages'][i],title=title,width=pix.width,height=pix.height,sha256=hashlib.sha256(out.read_bytes()).hexdigest()))
  print(record['id'],len(pages),'pages',flush=True)
  return record['id'],pages
 
 def main():
- data=json.loads(SOURCE.read_text());selected=[c for c in data['records'] if c['kind']=='졸업']
+ data=json.loads(SOURCE.read_text())
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('ids',nargs='*',help='Ceremony IDs; defaults to all public PDFs')
+ args=parser.parse_args()
+ unknown=set(args.ids)-{c['id'] for c in data['records']}
+ if unknown:parser.error('Unknown ceremony IDs: '+', '.join(sorted(unknown)))
+ selected=[c for c in data['records'] if not args.ids or c['id'] in args.ids]
  with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
   rendered=dict(executor.map(render,selected))
  for c in data['records']:
