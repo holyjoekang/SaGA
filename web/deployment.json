@@ -1,7 +1,7 @@
 {
   "provider": "github-pages",
   "url": "https://holyjoekang.github.io/SaGA/",
-  "status": "pending",
+  "status": "succeeded",
   "audience": "public",
   "source_repository": "https://github.com/holyjoekang/SaGA",
   "branch": "main",
@@ -23,5 +23,11 @@
     "access_verified_at": "2026-12-11T23:48:44.372963+00:00",
     "access_revision": 2,
     "version_number": 4
-  }
+  },
+  "github_source_commit": "b429ca62ae6f09bd72da1748621f890bd8388e19",
+  "github_pages_workflow_run_id": 48907223227,
+  "repository_checks_run_id": 48907223243,
+  "verified_at": "2026-12-12T00:39:23.060474+00:00",
+  "public_files_verified": 18,
+  "browser_qa": "Merged release: public HTTP/hash and Node rendering verified; interactive browser/mobile QA not performed in this turn."
 }

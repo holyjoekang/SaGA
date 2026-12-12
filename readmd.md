@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- 단계: 예배 12건 HTML·공개 PDF, 교역자 AX 교육 자료와 공익강좌 4개 추가 및 공개 배포 완료. 최신 main 병합과 검증은 SAGA-007에 기록.
+- 단계: 예배 12건 HTML·공개 PDF, 교역자 AX 교육 자료와 공익강좌 4개 추가 및 공개 배포 완료. 최신 main 병합은 SAGA-007, GitHub Pages 성공과 검증은 SAGA-008에 기록.
 - 기본 배포: https://holyjoekang.github.io/SaGA/ — 사용자 지정에 따라 앞으로 GitHub Pages만 갱신. 기존 Sites 배포는 과거 기록으로 보존.
 - 공개 조사 스냅샷: 출처 185건, 공식 소식지 67건, 영상 게시물 74건, 사랑의교회 뉴스룸 21건, 기타 공식·벤치마크 12건, 외부 보도 11건.
 - ‘집현전’ 문맥: 소식지 21개에서 문자열 36회. 영상 전체 발화·이미지·PDF 전체 조사는 미완료.
@@ -56,6 +56,29 @@
 | 2026-09-09 | `6d8f9c6` | Create saga-ax-schedule.chanjun-park.html |
 
 <!-- HISTORY:START -->
+
+## 2026-12-12 (UTC+09:00) · SAGA-008 · GitHub Pages 공개 배포 및 최종 파일 검증
+
+### 요청과 목적
+- 앞으로 https://holyjoekang.github.io/SaGA/ 에 배포한다는 사용자 지시를 실제 배포와 운영 기록으로 확정한다.
+
+### 실제 결과
+- 병합 커밋 `b429ca62ae6f09bd72da1748621f890bd8388e19`를 origin/main에 푸시했다. 원격 소개·메뉴·이메일·Pages 워크플로를 보존하며 예배 HTML과 교육 자료를 병합했다.
+- GitHub Pages 워크플로 `48907223227`: completed / success.
+- 저장소 데이터·이력 검사 `48907223243`: completed / success.
+- GitHub Pages에서 index·병합된 JS/CSS·예배/교육 JSON·예배 독립 HTML 12개·2026 졸업 PDF, 총 18개 파일의 HTTP 200과 로컬 SHA-256 일치를 확인했다.
+- 대표 본문: https://holyjoekang.github.io/SaGA/ceremonies/graduation-2026.html
+- AX의 실제 진행 대상은 교역자로 표시했다. 직원·AX Frontier는 진행 완료로 표시하지 않는다. 예정안의 상세 시간표와 실제 진행 상태를 구분한다.
+
+### 변경 파일과 검증
+- `web/deployment.json`: Pages 성공 상태, 배포 소스 커밋·Actions 실행 ID·공개 파일 검증 기록. 기존 Sites 정보는 legacy_sites로 보존한다.
+- `readmd.md`: 본 완료 기록. 운영 지침은 SAGA-007에서 AGENTS.md와 README에 반영했다.
+- 메타데이터·이력만 변경하므로 사이트 콘텐츠는 재배포하지 않는다. 공개된 사이트 콘텐츠의 기준은 위 병합 커밋이다.
+- 실제 브라우저·모바일 조작 검증을 이번 변경에서 수행했다고 주장하지 않는다. 원격 SAGA-006의 기존 화면 검증과 이번 HTTP·파일·Node 검사 범위는 구분한다.
+
+### Git 연결
+- 기준 커밋: `b429ca62ae6f09bd72da1748621f890bd8388e19`.
+- 포함 커밋은 `git log --oneline -- readmd.md`로 확인한다. 기존 이력은 수정하지 않았다.
 
 ## 2026-12-12 (UTC+09:00) · SAGA-007 · 최신 main 병합 및 AX 진행 범위 정정
 
