@@ -24,14 +24,19 @@
     "access_revision": 2,
     "version_number": 4
   },
-  "github_source_commit": "0e673de4bce351ad38aab1f456ed0af6c7db690e",
-  "github_pages_workflow_run_id": 48908806274,
-  "repository_checks_run_id": 48908806209,
-  "verified_at": "2026-12-12T00:52:14.633699+00:00",
-  "public_files_verified": 38,
-  "browser_qa": "Local Chromium HTTP fixture: desktop 1440px/mobile 390px, old-cache regression, 12 ceremony routes, original/text switching and page navigation passed. Public HTTPS response hashes verified separately; direct public Chromium navigation blocked by certificate trust error; TLS checks not bypassed.",
-  "release_version": "5756ed7cba029d90",
+  "github_source_commit": "263c90c3866e74042fd1b3af8dbfe7c922a6a1a6",
+  "github_pages_workflow_run_id": 48920120425,
+  "repository_checks_run_id": 48920120421,
+  "verified_at": "2026-12-12T02:36:17.510323+00:00",
+  "public_files_verified": 54,
+  "browser_qa": "Local Chromium desktop 1440px/mobile 390px: all 12 original ceremony views, entrance/opening page navigation, image loading, original/text switching, 2022/2026 standalone HTML and no horizontal overflow passed. Public HTTPS 200/hash verification performed separately.",
+  "release_version": "80ea44e50dae47c2",
   "graduation_original_pages": 95,
   "graduation_original_viewers": 6,
-  "graduation_review_url": "https://holyjoekang.github.io/SaGA/?v=5756ed7cba029d90#/event/graduation-2026"
+  "graduation_review_url": "https://holyjoekang.github.io/SaGA/?v=80ea44e50dae47c2#/event/graduation-2026",
+  "ceremony_original_pages": 124,
+  "ceremony_original_viewers": 12,
+  "entrance_opening_original_pages": 29,
+  "entrance_opening_original_viewers": 6,
+  "admission_review_url": "https://holyjoekang.github.io/SaGA/?v=80ea44e50dae47c2#/event/admission-2022"
 }
