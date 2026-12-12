@@ -66,5 +66,35 @@
     "rights": "원권리자",
     "processing": "원본 좌표 (0,1600)–(6000,4000) 잘라내기 · 가로 2000px 축소 · JPEG 품질 80 · 메타데이터 미포함",
     "sha256": "65cae9b754638519685f645a4b2799bfdc85cfb744dc9caa4fffced49602863b"
+  },
+  {
+    "file": "ceremonies/admission-2026-left-2000.jpg",
+    "caption": "2026년 입학감사예배 · 회중석 왼편 (가로 띠)",
+    "source": "SaGA 제공 · 2026년 입학감사예배 사진 자료",
+    "derivedFrom": "ceremonies/admission-2026-congregation.jpg",
+    "accessed": "2026-12-12",
+    "rights": "원권리자",
+    "processing": "원본 좌표 (0,1680)–(3600,3120) 잘라내기 · 가로 2000px 축소 · JPEG 품질 80 · 메타데이터 미포함",
+    "sha256": "9674f2d863a673a34028bcd06ab65dd2017234f49771d3af3db98c2ffb838d88"
+  },
+  {
+    "file": "ceremonies/admission-2026-front-2000.jpg",
+    "caption": "2026년 입학감사예배 · 앞줄 회중 (가로 띠)",
+    "source": "SaGA 제공 · 2026년 입학감사예배 사진 자료",
+    "derivedFrom": "ceremonies/admission-2026-congregation.jpg",
+    "accessed": "2026-12-12",
+    "rights": "원권리자",
+    "processing": "원본 좌표 (1800,2560)–(6000,4000) 잘라내기 · 가로 2000px 축소 · JPEG 품질 80 · 메타데이터 미포함",
+    "sha256": "b73d27850c2107d0815f74cf6e57e29b214d3eace5019a62122ca1fd5e27b068"
+  },
+  {
+    "file": "ceremonies/admission-2026-upper-2000.jpg",
+    "caption": "2026년 입학감사예배 · 본당 화면과 회중 (가로 띠)",
+    "source": "SaGA 제공 · 2026년 입학감사예배 사진 자료",
+    "derivedFrom": "ceremonies/admission-2026-congregation.jpg",
+    "accessed": "2026-12-12",
+    "rights": "원권리자",
+    "processing": "원본 좌표 (600,600)–(6000,2240) 잘라내기 · 가로 2000px 축소 · JPEG 품질 80 · 메타데이터 미포함",
+    "sha256": "f76e6cb7e7a88e22eefa5092b30934171ed98b23749bbed34592a666b1cfff12"
   }
 ]
