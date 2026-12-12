@@ -16,5 +16,25 @@
     "rights": "원권리자",
     "processing": "EXIF/IPTC/주석 제거 · JPEG 영상 데이터 보존",
     "sha256": "2a423ed7d8d3c8862b570e501c1c919b7545d7a6abc56a4edbdf9485c3ceedb9"
+  },
+  {
+    "file": "ceremonies/admission-2026-congregation-2000.jpg",
+    "caption": "2026년 입학감사예배 · 안아주심의 본당 (웹 표시용 축소본)",
+    "source": "SaGA 제공 · 2026년 입학감사예배 사진 자료",
+    "derivedFrom": "ceremonies/admission-2026-congregation.jpg",
+    "accessed": "2026-12-12",
+    "rights": "원권리자",
+    "processing": "가로 2000px 축소 · JPEG 품질 80 재저장 · 메타데이터 미포함",
+    "sha256": "6d29cb1eeaecc1652cd3b0e60b67a81973e634bd30f586a59e03ab1ad74893f0"
+  },
+  {
+    "file": "ceremonies/admission-2026-lectern-1600.jpg",
+    "caption": "2026년 입학감사예배 · 말씀을 나누는 현장 (웹 표시용 축소본)",
+    "source": "SaGA 제공 · 2026년 입학감사예배 사진 자료",
+    "derivedFrom": "ceremonies/admission-2026-lectern.jpg",
+    "accessed": "2026-12-12",
+    "rights": "원권리자",
+    "processing": "가로 1600px 축소 · JPEG 품질 80 재저장 · 메타데이터 미포함",
+    "sha256": "a7122feafa2280ba479926f0d12cbff9917756761c922381623dfefff617e3a7"
   }
 ]
