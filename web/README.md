@@ -9,7 +9,7 @@
 - `dist/app.js`: 홈·자료목록·상세·행사·인물·기관·소개·교육과정·출처 페이지와 URL 기반 탐색.
 - `catalogue-annotations.json`: 공개 자료 ID별 과정·인물·주제 연결. 본문 언급이 곧 강사·저자 관계는 아니다.
 - `dist/data.json`: 공개 자료 원본 목록과 주석을 병합한 배포 데이터.
-- `assets-sources.json` 및 `dist/assets-sources.json`: 사용한 공식 사이트 자산의 URL·출처·확인일. 후자는 배포 복사본이다.
+- `assets-sources.json` 및 `dist/assets-sources.json`: 사용한 공식 사이트 자산의 URL·출처·확인일. 후자는 공식 사이트 자산과 `ceremony-photo-sources.json`을 빌드 시 병합한 공개 출처 목록이다.
 - `dist/assets/`: 기존 SaGA·사랑의교회 사이트 사진 및 로고. 사진 권리는 원권리자에게 있다.
 - `deployment.json`: 확인된 호스팅 배포 정보. 인증 토큰이나 접근 비밀은 저장하지 않는다.
 
@@ -55,10 +55,13 @@ Sites 배포에서는 이 폴더와 해당 Site ID를 선언하는 `.openai/host
 ## 예배 HTML과 교육 자료
 
 - `ceremony-records.json`: 12개 예배의 공개 본문, 행사일, 원문 파일명·페이지, PDF 해시와 편집 범위.
-- `dist/ceremonies/`: 독립 HTML 12개, 공개용 PDF 12개, 2026 입학 사진 2개. 원본 명단·영상 파일은 넣지 않는다.
+- `dist/ceremonies/`: 독립 HTML 12개, 공개용 PDF 12개, 2026 입학 사진 2개 및 표시용 파생본. 원본 명단·영상 파일은 넣지 않는다.
 - `dist/ceremonies/*/pages/`: 2021–2026년 개교·입학·졸업 순서지의 공개 면 124개(입학·개교 29개, 졸업 95개). 사진·글꼴·지면 배치를 보존한 무손실 WebP이며, 12개 예배 상세의 기본 화면에 표시한다. 이미지 클릭으로 확대하고 ‘검색용 텍스트’ 버튼으로 본문을 전환한다.
 - `scripts/build_ceremony_pages.py`: JavaScript 없이 읽을 수 있는 HTML 생성. 메인 사이트는 `#/event/<id>`에서 목차·펼치기·검색·인물 연결을 제공한다.
-- `ceremony-photo-sources.json`: 사진 출처 및 메타데이터 제거 기록.
+- `ceremony-photo-sources.json`: 사진 출처 및 메타데이터 제거 기록. 사용자 지정 사진 17개의 원본 파일명·보관 폴더·행사/과정 연결·해시를 포함한다.
+- `dist/assets/photos/2024/`, `2025/`: 지정 사진 17개의 웹 공개용 파생본(최대 2400px, 총 약 9.5 MiB). 입학·졸업 11장은 행사 갤러리, 교육과정 6장은 각 아카데미에 연결한다.
+- 2024년 입학식 폴더의 KakaoTalk 사진 2장은 실제 현수막에 2023년 행사가 표시되어 있어 `admission-2023`에 연결한다. 폴더 연도를 행사 연도로 간주하지 않는다.
+- 행사 갤러리는 원본 순서지/검색용 텍스트 선택과 관계없이 먼저 표시한다. 독립 HTML에서도 동일하게 제공하며, 사진을 누르면 전체 이미지를 연다.
 - `education-records.json`: AX 예정안과 공식 공익강좌 4개. `#/education`에서 확인.
 - 외부 공개 게시물의 연도×과정 현황표(185건)와 새 예배 본문(12건)은 집계 범위를 구분한다. 통합검색은 예배 본문 검색 결과를 별도 표시한다.
 

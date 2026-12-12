@@ -31,7 +31,7 @@ const ids=new Set(records.map(r=>r.id));assert.equal(ids.size,185);
 for(const p of evaluate('people'))for(const id of p.sources)assert(ids.has(id),id);
 for(const e of evaluate('events'))for(const id of e.sources)assert(ids.has(id),id);
 for(const r of records){assert(/^https?:\/\//.test(r.url));for(const n of r.people)assert(evaluate('people.map(p=>p.name)').includes(n));}
-for(const a of photoSources){assert(fs.existsSync(path.join(root,a.file)));assert(a.source.startsWith('https://'));}
+for(const a of photoSources){assert(fs.existsSync(path.join(root,a.file)));if(!a.source.startsWith('https://')){assert(a.source.startsWith('SaGA 제공 · '));assert(a.processing);assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,a.file))).digest('hex'),a.sha256);}}
 const allHtml=['home()','about()','aboutSite()','coursesPage()','peoplePage()','credits()','eventsPage(new URLSearchParams())','eventDetail("graduation-2022")',...records.map(r=>`resource(${JSON.stringify(r.id)})`)].map(render).join('');
 for(const match of allHtml.matchAll(/src="(assets\/[^"]+)"/g))assert(fs.existsSync(path.join(root,match[1])),match[1]);
 assert(!allHtml.includes('내 서재'));assert(!allHtml.includes('한옥'));
@@ -127,3 +127,22 @@ for(const c of originalRecords){
  assert(standalone.includes(c.originalPages[0].file.replace('ceremonies/','')));
 }
 console.log('PASS: 12 original ceremony viewers, 124 source image hashes and page mappings, HTML fallback.');
+
+// Reviewed photos must reach their real event/course, and static pages must resolve nested paths.
+const addedPhotos=photoSources.filter(p=>p.sourceFilename);
+assert.equal(addedPhotos.length,17);
+assert.equal(new Set(addedPhotos.map(p=>p.file)).size,17);
+for(const p of addedPhotos){
+ assert(p.publicationBasis);assert(p.width>0&&p.height>0);
+ if(p.eventId){
+  const c=ctx.ceremonyData.records.find(c=>c.id===p.eventId);
+  assert(c.photos.some(x=>x.file===p.file));
+  const html=render(`eventDetail(${JSON.stringify(p.eventId)})`);
+  assert(html.indexOf('class="ceremony-photos"')<html.indexOf('id="ceremony-original-panel"'));
+  const standalone=fs.readFileSync(path.join(root,'ceremonies',p.eventId+'.html'),'utf8');
+  assert(standalone.includes('../'+p.file));
+ }else{assert(p.courseId);assert(render('coursesPage()').includes(p.file));}
+}
+for(const p of addedPhotos.filter(p=>p.sourceFilename.startsWith('KakaoTalk_20240219'))){assert.equal(p.eventId,'admission-2023');assert(p.note.includes('2023'));}
+assert(!render('credits()').includes('href="SaGA 제공'));
+console.log('PASS: 17 reviewed photographs, year correction, event/course placement, SHA-256 and static image links.');

@@ -65,6 +65,15 @@ const server=http.createServer((req,res)=>{
     await page.goto(base+'#/event/'+r.id);
     await page.waitForFunction(title=>document.querySelector('h1')?.textContent===title,r.title);
     assert.equal(await page.locator('.ceremony-text').count(),r.sections.length);
+    assert.equal(await page.locator('.ceremony-photos img').count(),r.photos.length);
+    for(const img of await page.locator('.ceremony-photos img').all()){
+     await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());
+     assert(await img.evaluate(el=>el.naturalWidth>0));
+     const bounds=await img.boundingBox();const ratio=await img.evaluate(el=>el.naturalWidth/el.naturalHeight);
+     assert(Math.abs(bounds.width/bounds.height-ratio)<0.02,'photograph must not be cropped');
+    }
+    if(r.id==='graduation-2024')await page.locator('.ceremony-photos').screenshot({path:`/tmp/saga-photo-gallery-${width}.png`});
+
     assert(await page.locator('#ceremony-original-panel').isVisible());
     assert.equal(await page.locator('.program-page').count(),r.originalPages.length);
     assert(await page.locator('.original-intro h2').innerText().then(t=>t.includes(r.kind==='입학'?'입학감사예배':r.kind==='졸업'?'졸업감사예배':'개교감사예배')));
@@ -87,6 +96,16 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.locator('.program-page').count(),records.find(r=>r.id===id).originalPages.length);
     await page.locator('.original-text-fallback summary').click();
     assert(await page.locator('.original-text-fallback .ceremony-text').first().isVisible());
+   }
+   await page.goto(base+'#/courses',{waitUntil:'networkidle'});
+   assert.equal(await page.locator('.course-photos img').count(),6);
+   for(const img of await page.locator('.course-photos img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());}
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'courses overflow');
+   await page.locator('.course-row').first().screenshot({path:`/tmp/saga-course-photos-${width}.png`});
+   for(const r of records.filter(r=>r.photos.length)){
+    await page.goto(base+'ceremonies/'+r.id+'.html');
+    assert.equal(await page.locator('.ceremony-photos img').count(),r.photos.length);
+    for(const img of await page.locator('.ceremony-photos img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());}
    }
    assert.deepEqual(errors,[]);await context.close();
   }

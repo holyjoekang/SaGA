@@ -260,3 +260,6 @@ html.reveal-ready .reveal.is-visible{opacity:1;transform:none}
 .matrix-scroll{position:relative}
 .mosaic{grid-auto-flow:dense}.mosaic a:nth-child(4){grid-column:span 2;grid-row:span 2}.feature-band .btn{align-self:flex-start}
 @media(max-width:860px){.mosaic a:nth-child(4){grid-column:span 2;grid-row:span 1}}
+
+/* Source photographs keep their complete composition, including portrait images. */
+.ceremony-photos{margin:20px 0 48px}.photo-gallery{gap:28px}.photo-gallery figure{margin:0;min-width:0}.photo-gallery a{display:block;background:#edf1f4;border-radius:12px;overflow:hidden}.photo-gallery img{display:block;width:100%;height:auto!important;object-fit:contain}.photo-gallery figcaption{font-size:.82rem;color:var(--muted);line-height:1.7;margin-top:10px;overflow-wrap:anywhere}.photo-gallery figcaption small{display:block;margin-top:8px}.course-photos{display:grid;gap:22px}.course-photos img{max-height:320px}.ceremony-photos .results-note{margin:12px 0 24px}@media(max-width:700px){.ceremony-photos .photo-gallery{grid-template-columns:1fr;gap:24px}.course-photos img{max-height:400px}}

@@ -24,6 +24,10 @@ print("Built 12 standalone ceremony HTML pages.")
 
 shutil.copyfile(ROOT/"web/education-records.json",ROOT/"web/dist/education.json")
 
+# Public credits combine official-site assets and reviewed SaGA photographs.
+photo_sources=json.loads((ROOT/'web/assets-sources.json').read_text())+json.loads((ROOT/'web/ceremony-photo-sources.json').read_text())
+(ROOT/'web/dist/assets-sources.json').write_text(json.dumps(photo_sources,ensure_ascii=False,indent=2)+'\n')
+
 # GitHub Pages caches assets for ten minutes. Change their URLs on every content
 # release, including JSON-only edits, so an old app cannot hide newly added events.
 import hashlib
