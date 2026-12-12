@@ -63,7 +63,7 @@ assert.equal(evaluate('matrixData([...fixture,fixture[0]]).total'),2);
 assert(render("overview(new URLSearchParams({type:'<script>'}))").includes('전체 자료 유형'));
 assert(!render("matrixView('언론보도')").includes('aria-label="등록 자료 없음" href='));
 const site=render('aboutSite()');
-for(const text of ['AX Frontier','정지영 교학실장','앞으로의 발전 방향','운영 중','계획','aria-current="page"']) assert(site.includes(text),text);
+for(const text of ['AX Frontier','정지영 교학실장','앞으로의 발전 방향','운영 중','계획','mailto:saga@saga121.com','aria-current="page"']) assert(site.includes(text),text);
 assert(!/\d+\s*명/.test(site),'site intro must not state unverified headcounts');
 assert(render('library(new URLSearchParams())').includes('href="#/overview"'));
 assert(render('peoplePage()').includes('href="#/events"'));
