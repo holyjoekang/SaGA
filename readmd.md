@@ -79,8 +79,8 @@
 | `readmd.md` | 본 이력 |
 
 ### 검증 결과
-- \`python3 scripts/check_repository.py --base 016ca9bbe6323167d3200e0399322cd602863ca9\` 통과(출처 185, 발췌 36, 이력 유효).
-- \`python3 scripts/build_site.py\` 후 \`data.json\` 차이 없음, \`node --check web/dist/app.js\`·\`node scripts/check_site.mjs\` 통과, \`git diff --check\` 통과, 워크플로 YAML 구문 확인.
+- `python3 scripts/check_repository.py --base 016ca9bbe6323167d3200e0399322cd602863ca9` 통과(출처 185, 발췌 36, 이력 유효).
+- `python3 scripts/build_site.py` 후 `data.json` 차이 없음, `node --check web/dist/app.js`·`node scripts/check_site.mjs` 통과, `git diff --check` 통과, 워크플로 YAML 구문 확인.
 - 실제 Pages 배포 성공과 공개 주소 응답은 이 환경의 네트워크 정책상 `holyjoekang.github.io` 접근이 막혀 확인하지 않았다. 병합 후 Actions 실행 결과로 확인해야 한다.
 
 ### 남은 과제
