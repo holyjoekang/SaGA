@@ -14,7 +14,7 @@ ctx.records=records;ctx.photoSources=photoSources;
 vm.runInContext('items=records;assets=photoSources',ctx);
 const evaluate=expression=>vm.runInContext(expression,ctx);
 const render=expression=>{const h=evaluate(expression);assert(h.includes('<'));assert(!h.includes('undefined'));return h;};
-for(const e of ['home()','about()','coursesPage()','peoplePage()','credits()','eventsPage(new URLSearchParams())','library(new URLSearchParams())','missing()'])render(e);
+for(const e of ['home()','about()','aboutSite()','overview(new URLSearchParams())','coursesPage()','peoplePage()','credits()','eventsPage(new URLSearchParams())','library(new URLSearchParams())','missing()'])render(e);
 for(const id of records.map(x=>x.id)){ctx.recordId=id;render('resource(recordId)');}
 for(const id of ['oh','lee','baek'])render(`personDetail('${id}')`);
 for(const id of ['saga','sarang','nepes'])render(`organizationDetail('${id}')`);
@@ -31,7 +31,7 @@ for(const p of evaluate('people'))for(const id of p.sources)assert(ids.has(id),i
 for(const e of evaluate('events'))for(const id of e.sources)assert(ids.has(id),id);
 for(const r of records){assert(/^https?:\/\//.test(r.url));for(const n of r.people)assert(evaluate('people.map(p=>p.name)').includes(n));}
 for(const a of photoSources){assert(fs.existsSync(path.join(root,a.file)));assert(a.source.startsWith('https://'));}
-const allHtml=['home()','about()','coursesPage()','peoplePage()','credits()','eventsPage(new URLSearchParams())','eventDetail("graduation-2022")',...records.map(r=>`resource(${JSON.stringify(r.id)})`)].map(render).join('');
+const allHtml=['home()','about()','aboutSite()','coursesPage()','peoplePage()','credits()','eventsPage(new URLSearchParams())','eventDetail("graduation-2022")',...records.map(r=>`resource(${JSON.stringify(r.id)})`)].map(render).join('');
 for(const match of allHtml.matchAll(/src="(assets\/[^"]+)"/g))assert(fs.existsSync(path.join(root,match[1])),match[1]);
 assert(!allHtml.includes('내 서재'));assert(!allHtml.includes('한옥'));
 assert.equal(evaluate('events.find(e=>e.id==="opening-2021").date'),'2021.03.06');
@@ -62,4 +62,10 @@ assert.equal(fixtureMatrix.total,2);assert.equal(fixtureMatrix.counts[0],1);asse
 assert.equal(evaluate('matrixData([...fixture,fixture[0]]).total'),2);
 assert(render("overview(new URLSearchParams({type:'<script>'}))").includes('전체 자료 유형'));
 assert(!render("matrixView('언론보도')").includes('aria-label="등록 자료 없음" href='));
+const site=render('aboutSite()');
+for(const text of ['AX Frontier','정지영 교학실장','앞으로의 발전 방향','운영 중','계획','mailto:saga@saga121.com','aria-current="page"']) assert(site.includes(text),text);
+assert(!/\d+\s*명/.test(site),'site intro must not state unverified headcounts');
+assert(render('library(new URLSearchParams())').includes('href="#/overview"'));
+assert(render('peoplePage()').includes('href="#/events"'));
+assert(render('home()').includes('href="#/about-site"'));
 console.log('PASS: public pages, searches, source references and assets; matrix unique totals, missing years, multi-course memberships, all six type filters and every nonzero cell link match catalogue results.');
