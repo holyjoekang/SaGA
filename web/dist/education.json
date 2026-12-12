@@ -1,0 +1,209 @@
+{
+  "updated": "2026-12-12",
+  "workshop": {
+    "title": "사랑 AX 교육 워크숍",
+    "source": "https://github.com/holyjoekang/SaGA/blob/main/SaGA%20AX/saga-ax-schedule.chanjun-park.html",
+    "sourceLabel": "저장소의 교역자 AX 교육 시간표 · 예정안",
+    "dates": "2026년 9월 22–23일 · 자료에 기재된 예정 일정",
+    "audience": "사랑의교회 교역자 전원 · 예정안 기준",
+    "instructor": "박찬준 교수 · 숭실대학교",
+    "operation": "10개 조 · 조별 6명 · TA 10명 지원 계획",
+    "sessions": [
+      {
+        "time": "08:00–08:20",
+        "title": "AI란 무엇인가?",
+        "description": "AI의 개념과 큰 흐름, 도구를 이해하고 분별하기"
+      },
+      {
+        "time": "08:20–08:40",
+        "title": "AI in Everyday Life",
+        "description": "일상과 사역 속에서 이미 사용하고 있는 AI"
+      },
+      {
+        "time": "08:40–09:10",
+        "title": "AI 기초 지식 ①",
+        "description": "규칙 기반, 머신러닝, 딥러닝과 AI가 학습하는 원리"
+      },
+      {
+        "time": "09:20–09:50",
+        "title": "AI 기초 지식 ②",
+        "description": "생성형·에이전틱·피지컬 AI, 데이터와 학습, AI의 한계"
+      },
+      {
+        "time": "09:50–10:10",
+        "title": "Large Language Model",
+        "description": "토큰화·사전학습·튜닝과 언어모델 활용"
+      },
+      {
+        "time": "10:20–10:45",
+        "title": "AI 생태계와 대한민국 인공지능 정책",
+        "description": "파운데이션 모델의 풀스택 생태계와 정책 흐름"
+      },
+      {
+        "time": "10:45–11:00",
+        "title": "AX와 Church AX",
+        "description": "말씀을 기준으로 사역의 본질에 집중하기"
+      },
+      {
+        "time": "11:00–12:00",
+        "title": "Church AX 시연",
+        "description": "성경 퀴즈 사이트, 행사 이미지, 릴스, 성경 배경 탐험 게임, 찬송가 생성·편곡"
+      },
+      {
+        "time": "12:00–13:00",
+        "title": "점심과 FAQ",
+        "description": "크리스천 AX FAQ 120 배포 및 관심 질문 읽기"
+      },
+      {
+        "time": "13:00–13:20",
+        "title": "사랑 AX 영적 플랫폼 소개",
+        "description": "시연 결과 확인, 플랫폼 소개와 접속 안내"
+      },
+      {
+        "time": "13:20–14:20",
+        "title": "활용 사례 찾기 워크숍",
+        "description": "반복 행정 업무에서 개인·부서에 필요한 활용 사례 찾기"
+      },
+      {
+        "time": "14:30–15:10",
+        "title": "에이전트 제작 실습 ①",
+        "description": "프롬프트 연습과 관심 주제 선택 실습"
+      },
+      {
+        "time": "15:20–15:50",
+        "title": "에이전트 제작 실습 ②",
+        "description": "개인·부서 업무에 맞게 완성하고 결과 공유"
+      },
+      {
+        "time": "15:50–16:00",
+        "title": "평가와 적용 계획",
+        "description": "서로의 결과를 살펴보고 사역 적용 계획 나누기"
+      },
+      {
+        "time": "16:10–16:40",
+        "title": "부서 공동 에이전트 확장 실습",
+        "description": "17시 종료 확장안: 공통 양식과 확인 기준 반영"
+      },
+      {
+        "time": "16:40–17:00",
+        "title": "부서별 결과 공유",
+        "description": "17시 종료 확장안: 결과 평가와 질의응답"
+      }
+    ],
+    "practice": [
+      {
+        "title": "프롬프트 에이전트",
+        "description": "요청을 바꾸며 응답이 어떻게 달라지는지 비교합니다.",
+        "tools": "Copilot Studio"
+      },
+      {
+        "title": "성경 특화 에이전트",
+        "description": "준비된 성경 본문에서 출처 구절과 문맥을 확인합니다.",
+        "tools": "Copilot Studio · Dataverse"
+      },
+      {
+        "title": "회의·심방 예시 요약",
+        "description": "예시 녹취문에서 핵심 내용과 후속 할 일을 정리합니다.",
+        "tools": "Copilot Studio · Word Copilot"
+      },
+      {
+        "title": "이메일 요약·답장",
+        "description": "실습용 메일의 요약과 답장 초안을 작성하고 확인합니다.",
+        "tools": "Copilot Studio · Outlook"
+      },
+      {
+        "title": "설교 카드 제작",
+        "description": "준비된 설교의 핵심 문구를 정리하고 카드 이미지로 표현합니다.",
+        "tools": "Copilot Studio · 이미지 생성 도구"
+      },
+      {
+        "title": "성도 정보 브리핑",
+        "description": "가상 명단에서 필요한 정보를 찾고 요약합니다.",
+        "tools": "Copilot Studio · 예시 데이터"
+      }
+    ],
+    "reportedStatus": "교역자 대상 교육 진행",
+    "statusSource": "사용자 확인 · 2026-12-12",
+    "notYetConductedAudiences": [
+      "직원",
+      "AX Frontier"
+    ]
+  },
+  "lectureSource": "https://saga.saga121.com/public",
+  "lectures": [
+    {
+      "id": "parenting",
+      "topic": "부모·자녀교육",
+      "title": "글로벌 사회에서 행복한 자녀키우기",
+      "speaker": "황경애",
+      "role": "죠이파운데이션 대표 · 자녀교육 전문가",
+      "date": "8월 22일(금) 19:30–21:30",
+      "description": "글로벌 환경에서의 자녀교육을 주제로 한 공익강좌입니다.",
+      "books": [
+        "꿈꾸는 엄마가 기적을 만든다"
+      ],
+      "links": [
+        {
+          "title": "세 자녀가 20억의 장학금을 받기까지 · C채널 회복플러스 560회",
+          "url": "https://youtu.be/7d4LjBZM9_Q"
+        },
+        {
+          "title": "2010 다니엘기도회 · 기도의 능력",
+          "url": "https://youtu.be/MqS-2BIrkNA"
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "topic": "경제",
+      "title": "돈에 휘둘리지 않는 삶",
+      "speaker": "김경필",
+      "role": "머니트레이너 · 경제 칼럼니스트",
+      "date": "9월 12일(금) 19:30–21:30",
+      "description": "건강한 재정 습관과 균형을 주제로 한 공익강좌입니다.",
+      "books": [],
+      "links": [
+        {
+          "title": "김경필 강사 관련 공개 영상 · 저축과 월급 관리",
+          "url": "https://youtu.be/o4ZhOiWrSJo"
+        }
+      ]
+    },
+    {
+      "id": "worldview",
+      "topic": "세계관",
+      "title": "세상을 읽는 새로운 눈",
+      "speaker": "이원준",
+      "role": "SaGA 예배아카데미 부학장",
+      "date": "10월 24일(금) 19:30–21:30",
+      "description": "가치관과 관점의 전환, “정글에서 정원으로”를 주제로 합니다.",
+      "books": [
+        "Cultural Contextualization of Apologetics"
+      ],
+      "links": []
+    },
+    {
+      "id": "mental-health",
+      "topic": "심리·정신건강",
+      "title": "불안에 흔들리지 않는 마음",
+      "speaker": "한성열",
+      "role": "고려대학교 심리학부 명예교수 · 상담목회아카데미 원장",
+      "date": "11월 21일(금) 19:30–21:30",
+      "description": "회복과 감정 관리의 기술을 주제로 한 공익강좌입니다.",
+      "books": [
+        "이제는 나로 살아야 한다",
+        "심리학자의 마음을 빌려드립니다"
+      ],
+      "links": [
+        {
+          "title": "화병! 화를 잘 내는 사람의 특징 · 심리학 콘서트 1강",
+          "url": "https://youtu.be/1QRUG1uY96M?list=PLjt5QiQIsubO_pPP9qn66Xwsp2XrCBKE4"
+        },
+        {
+          "title": "50대 이후 인생이 급격하게 불행해지는 이유",
+          "url": "https://youtu.be/TVK3lfNceWY"
+        }
+      ]
+    }
+  ]
+}

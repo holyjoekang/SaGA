@@ -1,0 +1,26 @@
+from pathlib import Path
+import json,html,re
+R=Path(__file__).resolve().parents[1]
+def build_ceremony_pages(root):
+ data=json.loads((root/'web/ceremony-records.json').read_text())
+ esc=lambda x:html.escape(str(x),quote=True)
+ groups=[('program','예배 순서'),('messages','축하 메시지'),('declaration','선포와 격려'),('commitment','헌약과 기도'),('faculty','교수진 소개'),('network','연간 보고·네트워크')]
+ for c in data['records']:
+  sections=''
+  for key,title in groups:
+   selected=[s for s in c['sections'] if s['category']==key]
+   if not selected:continue
+   sections+=f'<section class="ceremony-group" id="{key}"><h2>{title}</h2>'
+   for s in selected:
+    source=esc(s.get('sourceDocument',c['sourceName']))+(' · 원본 PDF '+str(s['sourcePage'])+'쪽 '+s.get('side','') if s.get('sourcePage') else '')
+    sections+=f'<article class="ceremony-text"><h3 style="padding:20px">{esc(s["title"])}</h3><div class="ceremony-prose">'+''.join('<p>'+esc(p)+'</p>' for p in s['paragraphs'])+f'<p class="ceremony-citation">출처: {source}</p></div></article>'
+   sections+='</section>'
+  toc=' · '.join(f'<a href="#{k}">{t}</a>' for k,t in groups if any(s['category']==k for s in c['sections']))
+  body=f'<p><a href="../#/events">← 입학·졸업 기록관</a> · <a href="../#/event/{c["id"]}">연결 자료와 인물 보기</a></p><div class="eyebrow">SARANG GLOBAL ACADEMY</div><h1>{esc(c["title"])}</h1><p>{c["date"]} {c["time"]} · {esc(c["venue"])} · {c["countLabel"]} {c["count"]}명</p><p>말씀: {esc(c["sermon"])} · {esc(c["scripture"])}</p><p>설교 제목과 성경 본문은 순서지 기준이며, 설교 전문은 포함하지 않습니다.</p><nav aria-label="본문 목차" class="notice">{toc}</nav>'+sections
+  body+=f'<section class="ceremony-group"><h2>공개용 자료</h2><p><a class="btn primary" href="{c["id"]}.pdf">공개용 순서지 PDF</a></p><p>개인 연락처·차량번호·내부 운영명단, 학생 전체 명단·사진 및 후원 명단은 제외했습니다. 직함과 소속은 행사 당시 기준입니다.</p>'
+  if c['photos']:body+='<div class="gallery">'+''.join(f'<figure><img loading="lazy" src="{Path(p["file"]).name}" alt="{esc(p["caption"])}"><figcaption>{esc(p["caption"])} · SaGA 제공</figcaption></figure>' for p in c['photos'])+'</div>'
+  if c['videos']:body+='<h2>외부 공개 영상</h2>'+''.join(f'<p><a href="{esc(v["url"])}" target="_blank" rel="noopener noreferrer">{esc(v["title"])}</a></p>' for v in c['videos'])
+  body+='</section>'
+  doc=f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(c["title"])} | 사랑글로벌아카데미</title><meta name="description" content="{esc(c["desc"])}"><link rel="stylesheet" href="../styles.css"></head><body><main class="wrap section article-content" style="max-width:900px">{body}</main></body></html>\n'
+  (root/'web/dist/ceremonies'/f'{c["id"]}.html').write_text(doc)
+if __name__=='__main__':build_ceremony_pages(R)

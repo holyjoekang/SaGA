@@ -10,8 +10,8 @@ const source=fs.readFileSync(path.join(root,'app.js'),'utf8');
 const stub={addEventListener(){},setAttribute(){},removeAttribute(){},classList:{remove(){},toggle(){}}};
 const ctx=vm.createContext({document:{querySelector:()=>stub,addEventListener(){}},window:{},location:{hash:''},URLSearchParams,fetch:()=>new Promise(()=>{}),console});
 vm.runInContext(source,ctx);
-ctx.records=records;ctx.photoSources=photoSources;
-vm.runInContext('items=records;assets=photoSources',ctx);
+ctx.educationData=JSON.parse(fs.readFileSync(path.join(root,"education.json"),"utf8"));ctx.records=records;ctx.photoSources=photoSources;ctx.ceremonyData=JSON.parse(fs.readFileSync(path.join(root,"ceremonies.json"),"utf8"));
+vm.runInContext('items=records;assets=photoSources;education=educationData;installCeremonies(ceremonyData)',ctx);
 const evaluate=expression=>vm.runInContext(expression,ctx);
 const render=expression=>{const h=evaluate(expression);assert(h.includes('<'));assert(!h.includes('undefined'));return h;};
 for(const e of ['home()','about()','coursesPage()','peoplePage()','credits()','eventsPage(new URLSearchParams())','library(new URLSearchParams())','missing()'])render(e);
@@ -24,7 +24,7 @@ assert(render("library(new URLSearchParams({q:'존재하지않는자료zzz'}))")
 const combined=render("library(new URLSearchParams({type:'교회 뉴스룸',year:'2024',q:'입학'}))");
 assert(combined.includes('church_3815'));assert(!combined.includes('church_3938'));
 assert(render("library(new URLSearchParams({q:'<script>alert(1)</script>'}))").includes('&lt;script&gt;'));assert(!render("library(new URLSearchParams({q:'<script>alert(1)</script>'}))").includes('<script>'));
-assert(render("eventsPage(new URLSearchParams({kind:'졸업',year:'2026'}))").includes('등록 행사가 없습니다'));
+assert(render("eventsPage(new URLSearchParams({kind:'졸업',year:'2027'}))").includes('등록 행사가 없습니다'));
 assert(render("library(new URLSearchParams({page:'999'}))").includes('aria-current="page"'));
 const ids=new Set(records.map(r=>r.id));assert.equal(ids.size,185);
 for(const p of evaluate('people'))for(const id of p.sources)assert(ids.has(id),id);
@@ -35,7 +35,7 @@ const allHtml=['home()','about()','coursesPage()','peoplePage()','credits()','ev
 for(const match of allHtml.matchAll(/src="(assets\/[^"]+)"/g))assert(fs.existsSync(path.join(root,match[1])),match[1]);
 assert(!allHtml.includes('내 서재'));assert(!allHtml.includes('한옥'));
 assert.equal(evaluate('events.find(e=>e.id==="opening-2021").date'),'2021.03.06');
-assert.equal(evaluate('events.find(e=>e.id==="admission-2026").dateLabel'),'뉴스룸 게시일');
+assert.equal(evaluate('events.find(e=>e.id==="admission-2026").dateLabel'),'행사일 · 순서지 기준');
 // A matrix cell must lead to the same count in the filtered catalogue.
 const matrix=evaluate('matrixData(items)');
 assert.equal(matrix.total,records.length);
@@ -63,3 +63,27 @@ assert.equal(evaluate('matrixData([...fixture,fixture[0]]).total'),2);
 assert(render("overview(new URLSearchParams({type:'<script>'}))").includes('전체 자료 유형'));
 assert(!render("matrixView('언론보도')").includes('aria-label="등록 자료 없음" href='));
 console.log('PASS: public pages, searches, source references and assets; matrix unique totals, missing years, multi-course memberships, all six type filters and every nonzero cell link match catalogue results.');
+
+assert.equal(ctx.ceremonyData.records.length,12);
+assert.equal(evaluate('events.length'),13);
+assert(render('eventDetail("graduation-2026")').includes('제6기 졸업생 230명'));
+assert(render('eventDetail("graduation-2026")').includes('찬양'));
+assert(render('library(new URLSearchParams({q:"영적 사관학교"}))').includes('graduation-2026'));
+assert(render('eventDetail("admission-2026")').includes('위탁의 기도'));
+assert.equal(evaluate('events.find(e=>e.id==="admission-2026").date'),'2026.02.21');
+for(const c of ctx.ceremonyData.records){
+ assert(c.sections.some(s=>s.category==='program'));
+ assert(c.sections.reduce((n,s)=>n+s.paragraphs.join('').length,0)>1000);
+ assert(fs.existsSync(path.join(root,c.pdf.file)));
+ for(const p of c.photos)assert(fs.existsSync(path.join(root,p.file)));
+ for(const v of c.videos){assert(ids.has(v.sourceId));assert(/^https:\/\//.test(v.url));}
+ const html=render(`eventDetail(${JSON.stringify(c.id)})`);
+ assert(!html.includes('<video'));assert(!html.includes('<iframe'));
+}
+console.log('PASS: 12 ceremony HTML records, corrected event dates, full-text search, PDF/photo links, external-only video policy.');
+
+assert(render("educationPage()").includes("교역자 교육 예정안"));
+assert.equal(ctx.educationData.lectures.length,4);
+
+assert(render("educationPage()").includes("교역자를 대상으로 AX 교육이 진행"));
+assert(!render("educationPage()").includes("교역자·직원·성도 AX Frontier를 대상으로 교육이 진행"));

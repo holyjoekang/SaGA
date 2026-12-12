@@ -13,3 +13,13 @@ for item in items:
     item['excerpt']=item['excerpt'][:420]
 (ROOT/'web/dist/data.json').write_text(json.dumps({'updated':'2026-12-12','items':items},ensure_ascii=False,separators=(',',':'))+'\n')
 print(f'Built {len(items)} public source records.')
+
+# Reviewed ceremony text is kept separately from the external-publication catalogue.
+import shutil
+shutil.copyfile(ROOT/"web/ceremony-records.json",ROOT/"web/dist/ceremonies.json")
+
+from build_ceremony_pages import build_ceremony_pages
+build_ceremony_pages(ROOT)
+print("Built 12 standalone ceremony HTML pages.")
+
+shutil.copyfile(ROOT/"web/education-records.json",ROOT/"web/dist/education.json")
