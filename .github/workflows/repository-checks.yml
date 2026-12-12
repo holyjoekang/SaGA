@@ -26,6 +26,6 @@ jobs:
       - name: Validate public site and reproducible catalogue
         run: |
           python3 scripts/build_site.py
-          git diff --exit-code -- web/dist/data.json web/dist/ceremonies.json web/dist/education.json web/dist/ceremonies/*.html
+          git diff --exit-code -- web/dist
           node --check web/dist/app.js
           node scripts/check_site.mjs

@@ -1027,7 +1027,132 @@
           "sourceId": "video-post_2517"
         }
       ],
-      "photos": []
+      "photos": [],
+      "originalPages": [
+        {
+          "file": "ceremonies/graduation-2021/pages/page-01.2a44f75a98.webp",
+          "page": 1,
+          "sourcePage": 1,
+          "title": "표지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "479a3a5062306b7e2f402d729ce807d2a253429c55ff6443481c3d807953e2e4"
+        },
+        {
+          "file": "ceremonies/graduation-2021/pages/page-02.2a44f75a98.webp",
+          "page": 2,
+          "sourcePage": 2,
+          "title": "비전과 목차",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "c1c36bfc0faf1aa97cf80a49c6528b63601b6d5e3c1c115fbad33f4147e58748"
+        },
+        {
+          "file": "ceremonies/graduation-2021/pages/page-03.2a44f75a98.webp",
+          "page": 3,
+          "sourcePage": 3,
+          "title": "졸업감사예배 순서",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "d89c48a67e7996f2ec5607d3a0865e23390524f0d0e0a63f4a3534a4563a8b47"
+        },
+        {
+          "file": "ceremonies/graduation-2021/pages/page-04.2a44f75a98.webp",
+          "page": 4,
+          "sourcePage": 4,
+          "title": "졸업감사예배 순서",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "de9ef5675bbfd3050d5af5f60524bdf895ba3d914ec91c093b0c8400c33dd340"
+        },
+        {
+          "file": "ceremonies/graduation-2021/pages/page-05.2a44f75a98.webp",
+          "page": 5,
+          "sourcePage": 5,
+          "title": "총장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "92d4a4fe72ad8833410bc2b1eb9f22b6b5268015f226e36e0b60be8ec85b3c61"
+        },
+        {
+          "file": "ceremonies/graduation-2021/pages/page-06.2a44f75a98.webp",
+          "page": 6,
+          "sourcePage": 6,
+          "title": "축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "4ecdc4fa406f6cedf85e7d4eec8051c0b3bf0c121fbaed62cc2ef299156c916f"
+        },
+        {
+          "file": "ceremonies/graduation-2021/pages/page-07.2a44f75a98.webp",
+          "page": 7,
+          "sourcePage": 7,
+          "title": "학장·부학장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "222094afbe09ab9a5c28d4242f75621b1853b5de21416c9ebfbac5c04e1adca0"
+        },
+        {
+          "file": "ceremonies/graduation-2021/pages/page-08.2a44f75a98.webp",
+          "page": 8,
+          "sourcePage": 8,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "76fa02b2f03e8c052eb94412dd730fdf14746f2b6fcec9c460797c86bcbd70b3"
+        },
+        {
+          "file": "ceremonies/graduation-2021/pages/page-09.2a44f75a98.webp",
+          "page": 9,
+          "sourcePage": 9,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "b8e68afbe34c8f152553b1de2edb309fb13ebec56524ca59c08a9c7a1dfad40e"
+        },
+        {
+          "file": "ceremonies/graduation-2021/pages/page-10.2a44f75a98.webp",
+          "page": 10,
+          "sourcePage": 10,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "018dd9b87a5f4abb7f7d26aa156f24fd3d5480f6e99a7cef71ef2f553c067247"
+        },
+        {
+          "file": "ceremonies/graduation-2021/pages/page-11.2a44f75a98.webp",
+          "page": 11,
+          "sourcePage": 11,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "e76ba8d645849f1f0f8bae39622c0b85e414f06d5f98c55b8682f2417c1ab56f"
+        },
+        {
+          "file": "ceremonies/graduation-2021/pages/page-12.2a44f75a98.webp",
+          "page": 12,
+          "sourcePage": 12,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "5e0e68f6c5cbe77c5b4930cc3f1c4894dba845d451d575f40e10d9c6afebafc9"
+        },
+        {
+          "file": "ceremonies/graduation-2021/pages/page-13.2a44f75a98.webp",
+          "page": 13,
+          "sourcePage": 16,
+          "title": "협력기관과 글로벌 네트워크",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "67f3c131ac84f651e75df0e22163094dad84e276b5124fdd8677c9f1c25caa09"
+        }
+      ],
+      "originalRendering": {
+        "source": "reviewed public PDF",
+        "format": "lossless WebP",
+        "scale": 1.8,
+        "sourcePdfSha256": "2a44f75a98d660ba1d20b6e10aa06e798f8938f777257803fab394a5304a8545"
+      }
     },
     {
       "id": "admission-2022",
@@ -2200,7 +2325,312 @@
         "sourcePageCount": 40
       },
       "videos": [],
-      "photos": []
+      "photos": [],
+      "originalPages": [
+        {
+          "file": "ceremonies/graduation-2022/pages/page-01.f766fe7fd8.webp",
+          "page": 1,
+          "sourcePage": 1,
+          "title": "표지",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "2a6395edb945b147069b4a1da8af1d2fe49edb5afe7c81ebca93702dcefce691"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-02.f766fe7fd8.webp",
+          "page": 2,
+          "sourcePage": 2,
+          "title": "졸업감사예배 순서",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "b03cb191544c11682c1e9eb674ede89f1f8344341601cb653545fe40f1501120"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-03.f766fe7fd8.webp",
+          "page": 3,
+          "sourcePage": 3,
+          "title": "졸업감사예배 순서",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "aeb5645d3eee97660b025b1c3ea60b86fa573d2b3d8252e86de24ee365caef3e"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-04.f766fe7fd8.webp",
+          "page": 4,
+          "sourcePage": 4,
+          "title": "졸업감사예배 순서",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "21b87e1448a2b96bf0b85820f174022b031909d5eea46c114c64ea65a94701b3"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-05.f766fe7fd8.webp",
+          "page": 5,
+          "sourcePage": 5,
+          "title": "졸업감사예배 순서",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "df71e35733db674d350ab3f25a00912da24e632d5c868e642b61fd4e01dee1d4"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-06.f766fe7fd8.webp",
+          "page": 6,
+          "sourcePage": 6,
+          "title": "총장 축하 메시지",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "8efd6a145259fb35cb210ceb1926109f87883f6a33470823968c4cabefb76eec"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-07.f766fe7fd8.webp",
+          "page": 7,
+          "sourcePage": 7,
+          "title": "총장 축하 메시지",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "cd8512cba1d423be0345d328d0e2026c5b42b6c9281891cdc38d09d935afac5e"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-08.f766fe7fd8.webp",
+          "page": 8,
+          "sourcePage": 8,
+          "title": "축하 메시지",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "c1fcbd58d67a0cbee658073c99d0be8dce79f2c2e4186610b4062a9b388d5972"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-09.f766fe7fd8.webp",
+          "page": 9,
+          "sourcePage": 9,
+          "title": "백형선 이사장 축하 메시지",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "56ca0ac8b56f114f748f0783df87ddee05016e3ec5cf15f80f3ba93d1b236c26"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-10.f766fe7fd8.webp",
+          "page": 10,
+          "sourcePage": 10,
+          "title": "이병구 후원이사장 축하 메시지",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "ad3a76212812338a87a1ca286669d50e64e4d2c624bd859d1b7f4d42148b524d"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-11.f766fe7fd8.webp",
+          "page": 11,
+          "sourcePage": 11,
+          "title": "학장 축하 메시지",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "2c98dec60b57eaab55667f5636370926a7c97143ac8d31d19ec17721c871b319"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-12.f766fe7fd8.webp",
+          "page": 12,
+          "sourcePage": 12,
+          "title": "학장 축하 메시지",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "024b6fc1f3dcba45ad074c31f2d8f2a56407f168df2480ced8645260bf10225b"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-13.f766fe7fd8.webp",
+          "page": 13,
+          "sourcePage": 13,
+          "title": "학장 축하 메시지",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "036ae84ae4510e743ecdc980078f3496b5793418fa9d661e8eb4a608733dc36a"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-14.f766fe7fd8.webp",
+          "page": 14,
+          "sourcePage": 14,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "82ddc80470e44ee4cebbaa07cf13192ff538c5968adbf4e80590ebd64885b333"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-15.f766fe7fd8.webp",
+          "page": 15,
+          "sourcePage": 15,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "e6ea98832c1c06a9330f3b3102dbdd46964043573e5420b8f401b5267fbb5e8d"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-16.f766fe7fd8.webp",
+          "page": 16,
+          "sourcePage": 16,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "d45fc8a640ad49d5d04981861101e17148a570f5778fd1961ef5ac0a8068818b"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-17.f766fe7fd8.webp",
+          "page": 17,
+          "sourcePage": 17,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "58cae7e4c1a8a254ecc8fc23ec6dc1105a8a43098eeae0fc84d443527f2e1895"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-18.f766fe7fd8.webp",
+          "page": 18,
+          "sourcePage": 18,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "495080c6eed0521daec7fe953c11c56ec4c529e393c40a642310676a52620002"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-19.f766fe7fd8.webp",
+          "page": 19,
+          "sourcePage": 19,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "2a3a38d0495808653489066aabb69c930c34e250cdae93c56f6bb2fcf9821faa"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-20.f766fe7fd8.webp",
+          "page": 20,
+          "sourcePage": 20,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "b581e6a6f83878ba3e71fbb63d2754fe3af53275edceb6197a5179dc4c0c0526"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-21.f766fe7fd8.webp",
+          "page": 21,
+          "sourcePage": 21,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "efe98571af5eced8bda8090b82a021695bb323874f41823b03465681f6d09f46"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-22.f766fe7fd8.webp",
+          "page": 22,
+          "sourcePage": 22,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "53d8d7eb66e59ff4844918e56812d27b7aa724e2e7c5ec75f9841d0bc564c02b"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-23.f766fe7fd8.webp",
+          "page": 23,
+          "sourcePage": 23,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "cc7829c5b0039f369dfb2e995ce15e1c37af1e55f95f6867511caaed144e98ed"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-24.f766fe7fd8.webp",
+          "page": 24,
+          "sourcePage": 24,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "e8cfa4a031f1f9b1f9d9e55ecc995a148a23039cc35f206c4f514a415a5d17a8"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-25.f766fe7fd8.webp",
+          "page": 25,
+          "sourcePage": 25,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "1cffe73d8ca751c51e798d0adc14258e6349e546b167225fd8243628119c89d7"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-26.f766fe7fd8.webp",
+          "page": 26,
+          "sourcePage": 26,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "05bf2b83187331a40b9c5eb198e5de2571b7121bc79fbf383a310356c6473f0a"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-27.f766fe7fd8.webp",
+          "page": 27,
+          "sourcePage": 27,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "04e4f4c779394bf290ae91e427065b43f94391937659734d30cfaafa18acac35"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-28.f766fe7fd8.webp",
+          "page": 28,
+          "sourcePage": 28,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "0c5c48078a590a32ae3b4a2aa41015c038722e96585c0bcaf35150bfe7ccce68"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-29.f766fe7fd8.webp",
+          "page": 29,
+          "sourcePage": 29,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "77707c21a4a95737600130d2fe8b9525f42b6aa430a9916ecef755b7dbcc699a"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-30.f766fe7fd8.webp",
+          "page": 30,
+          "sourcePage": 30,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "2f5ec7b76f35a6c0d2d8cfeff4b3fd3b7acdd9457885601f094166ec97e846df"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-31.f766fe7fd8.webp",
+          "page": 31,
+          "sourcePage": 31,
+          "title": "교수진 소개",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "1a27cde5fbb2bf118d9779abaeeeab136d833a2db5affc94350e6f1b2901ee34"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-32.f766fe7fd8.webp",
+          "page": 32,
+          "sourcePage": 36,
+          "title": "협력기관과 글로벌 네트워크",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "14d6b414e16f78e0f719573146a35c80283d32fc59a80565b7aa6c81a964a908"
+        },
+        {
+          "file": "ceremonies/graduation-2022/pages/page-33.f766fe7fd8.webp",
+          "page": 33,
+          "sourcePage": 37,
+          "title": "협력기관과 글로벌 네트워크",
+          "width": 1178,
+          "height": 1622,
+          "sha256": "6e1b164e7ae7baf0b97425cb77561bfa240aed1540444bf7b89a2e8b722da2c8"
+        }
+      ],
+      "originalRendering": {
+        "source": "reviewed public PDF",
+        "format": "lossless WebP",
+        "scale": 1.8,
+        "sourcePdfSha256": "f766fe7fd8cf4364d9214d9efdbb28afd45938fcbc399903408ba5d13baeadef"
+      }
     },
     {
       "id": "admission-2023",
@@ -3034,7 +3464,132 @@
         }
       },
       "videos": [],
-      "photos": []
+      "photos": [],
+      "originalPages": [
+        {
+          "file": "ceremonies/graduation-2023/pages/page-01.2b450ccdf2.webp",
+          "page": 1,
+          "sourcePage": 1,
+          "title": "표지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "ab10ca03f05287cfbbc98c567428a78c8da2894b94fa3c00f6142f5b02f444b6"
+        },
+        {
+          "file": "ceremonies/graduation-2023/pages/page-02.2b450ccdf2.webp",
+          "page": 2,
+          "sourcePage": 2,
+          "title": "비전과 목차",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "76ae2a5a25ee245f266b2637ea8fbfd1f3c680963803d19a553a821d31ca87f8"
+        },
+        {
+          "file": "ceremonies/graduation-2023/pages/page-03.2b450ccdf2.webp",
+          "page": 3,
+          "sourcePage": 3,
+          "title": "졸업감사예배 순서",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "b7024cada64318c3a72b4af794f44de0097525addf62b1a11edad0e80814a586"
+        },
+        {
+          "file": "ceremonies/graduation-2023/pages/page-04.2b450ccdf2.webp",
+          "page": 4,
+          "sourcePage": 4,
+          "title": "졸업감사예배 순서",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "ea4ce0640a07368a02c28fd18d8427aa5d209f1191bea88b082be086e7aa0a17"
+        },
+        {
+          "file": "ceremonies/graduation-2023/pages/page-05.2b450ccdf2.webp",
+          "page": 5,
+          "sourcePage": 5,
+          "title": "총장 축하 메시지 · 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "0eb0b205b5edf1d6d3d6d2b825918428b68c901b5b36c351da586017be8a2218"
+        },
+        {
+          "file": "ceremonies/graduation-2023/pages/page-06.2b450ccdf2.webp",
+          "page": 6,
+          "sourcePage": 6,
+          "title": "백형선 이사장 축하 메시지 · 이병구 후원이사장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "81c8aedcd6a0a11592e2ae455ec6cd56419b116268bd82e147cc5f7a2447aebe"
+        },
+        {
+          "file": "ceremonies/graduation-2023/pages/page-07.2b450ccdf2.webp",
+          "page": 7,
+          "sourcePage": 7,
+          "title": "학장·부학장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "ae5d24c338210b0ee4448837bdd794d2d1193fb760b7569e6544a3cfd8722fe2"
+        },
+        {
+          "file": "ceremonies/graduation-2023/pages/page-08.2b450ccdf2.webp",
+          "page": 8,
+          "sourcePage": 8,
+          "title": "학장·부학장 축하 메시지 · 백년의 동행 출판 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "31fa60e0d1326d48b54b35b9a40c34038cb76f9e39cc1c2c6cd163d8a8e0002f"
+        },
+        {
+          "file": "ceremonies/graduation-2023/pages/page-09.2b450ccdf2.webp",
+          "page": 9,
+          "sourcePage": 9,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "5f5e57ed050a40d2792f29f7766fe7350f7ae0c5fb5d0e8a665594058619d371"
+        },
+        {
+          "file": "ceremonies/graduation-2023/pages/page-10.2b450ccdf2.webp",
+          "page": 10,
+          "sourcePage": 10,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "24c919e1361256084efd9b9b574e2acd11f105d5596220c6a7bdd57fb4c9594e"
+        },
+        {
+          "file": "ceremonies/graduation-2023/pages/page-11.2b450ccdf2.webp",
+          "page": 11,
+          "sourcePage": 11,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "c0c95f61ea091827747bdae0fae65faf526c0b25540a352193bf68f9c2765395"
+        },
+        {
+          "file": "ceremonies/graduation-2023/pages/page-12.2b450ccdf2.webp",
+          "page": 12,
+          "sourcePage": 12,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "a48b2b30374b4a4518aa52c465b39078e1b95f27cf33dee1bdd7065569f5b61f"
+        },
+        {
+          "file": "ceremonies/graduation-2023/pages/page-13.2b450ccdf2.webp",
+          "page": 13,
+          "sourcePage": 13,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "fd6621ad8b3821dc22e7b1027b06064f1d77f39ffbb77a68c0dd545d3d4b9eae"
+        }
+      ],
+      "originalRendering": {
+        "source": "reviewed public PDF",
+        "format": "lossless WebP",
+        "scale": 1.8,
+        "sourcePdfSha256": "2b450ccdf216e37353ea4b27bb7cc55d6756d6dbb5cfc55f8718f9a15d9c177a"
+      }
     },
     {
       "id": "admission-2024",
@@ -3835,7 +4390,114 @@
         "sourcePageCount": 20
       },
       "videos": [],
-      "photos": []
+      "photos": [],
+      "originalPages": [
+        {
+          "file": "ceremonies/graduation-2024/pages/page-01.19f13182db.webp",
+          "page": 1,
+          "sourcePage": 1,
+          "title": "표지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "2ca8703731df857d539b1dc9cdd14178b4ce7cab2a7b08a90314e4d40df7ffb6"
+        },
+        {
+          "file": "ceremonies/graduation-2024/pages/page-02.19f13182db.webp",
+          "page": 2,
+          "sourcePage": 2,
+          "title": "비전과 목차",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "5b011717a03f3b34ecad89d1b1c04bebc9a44ad439557d03f25dcc2f35469f55"
+        },
+        {
+          "file": "ceremonies/graduation-2024/pages/page-03.19f13182db.webp",
+          "page": 3,
+          "sourcePage": 3,
+          "title": "졸업감사예배 순서",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "1445f449e6cf7d480f57eb48f6b5aae2817ce7d76ab0217e55d668711926b91d"
+        },
+        {
+          "file": "ceremonies/graduation-2024/pages/page-04.19f13182db.webp",
+          "page": 4,
+          "sourcePage": 4,
+          "title": "졸업감사예배 순서",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "58fe9f20f6bcd5a29f15f1324501b8be6c562c02c80ee94d74b4fb7c829ebde1"
+        },
+        {
+          "file": "ceremonies/graduation-2024/pages/page-05.19f13182db.webp",
+          "page": 5,
+          "sourcePage": 5,
+          "title": "총장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "a3778a0d19fe4e95c51c7350d5743c62541038e18b74937889e3a5447f261c7e"
+        },
+        {
+          "file": "ceremonies/graduation-2024/pages/page-06.19f13182db.webp",
+          "page": 6,
+          "sourcePage": 6,
+          "title": "백형선 이사장 축하 메시지 · 이병구 후원이사장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "4febb49c7f65cca38bc8183e8f83a72c6b16636453fc4c02cbb54726a470c94a"
+        },
+        {
+          "file": "ceremonies/graduation-2024/pages/page-07.19f13182db.webp",
+          "page": 7,
+          "sourcePage": 7,
+          "title": "학장·부학장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "87358d34bef1533edf61c1654eee27d92de9e04d88013af03b11c4d72709da17"
+        },
+        {
+          "file": "ceremonies/graduation-2024/pages/page-08.19f13182db.webp",
+          "page": 8,
+          "sourcePage": 8,
+          "title": "학장·부학장 축하 메시지 · 교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "e11d4a55c7dd729fbec10d9863ee105fe893bee987a2ff3855443c321170db77"
+        },
+        {
+          "file": "ceremonies/graduation-2024/pages/page-09.19f13182db.webp",
+          "page": 9,
+          "sourcePage": 9,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "2671cdc7a2c5807992ed180653f1303be97fdd59f09b7be43414c732a6522008"
+        },
+        {
+          "file": "ceremonies/graduation-2024/pages/page-10.19f13182db.webp",
+          "page": 10,
+          "sourcePage": 10,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "1280b1328a858b345236b79658dc7d78e5e55185a64dc0262f11d9231f6f0314"
+        },
+        {
+          "file": "ceremonies/graduation-2024/pages/page-11.19f13182db.webp",
+          "page": 11,
+          "sourcePage": 11,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "39ba053d053b2b4eb4c9add8dd330301e00002cc2b0f35ab69a2520aa2820698"
+        }
+      ],
+      "originalRendering": {
+        "source": "reviewed public PDF",
+        "format": "lossless WebP",
+        "scale": 1.8,
+        "sourcePdfSha256": "19f13182dbef9cc0a66f176bcc74e069b9c84d5ae305d1dc41fd85fab18daea9"
+      }
     },
     {
       "id": "admission-2025",
@@ -4680,7 +5342,132 @@
         }
       },
       "videos": [],
-      "photos": []
+      "photos": [],
+      "originalPages": [
+        {
+          "file": "ceremonies/graduation-2025/pages/page-01.1c817a5c5b.webp",
+          "page": 1,
+          "sourcePage": 1,
+          "title": "표지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "3076e82951e8c62db5f84dd0a8d5d139dec401305c96b17381f32f11a99b378d"
+        },
+        {
+          "file": "ceremonies/graduation-2025/pages/page-02.1c817a5c5b.webp",
+          "page": 2,
+          "sourcePage": 2,
+          "title": "비전과 목차",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "1b218d7e4f81a2cbdb46a7372534a818a25b0f3c134df1d19ab57738729792c8"
+        },
+        {
+          "file": "ceremonies/graduation-2025/pages/page-03.1c817a5c5b.webp",
+          "page": 3,
+          "sourcePage": 3,
+          "title": "졸업감사예배 순서",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "2f928b8aef361d0abd2ce172bd3afd28020f10b0be59fa1503d31f30ab3c9b33"
+        },
+        {
+          "file": "ceremonies/graduation-2025/pages/page-04.1c817a5c5b.webp",
+          "page": 4,
+          "sourcePage": 4,
+          "title": "졸업감사예배 순서",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "a24701f14e728fb54b9819e8a4565e6c96574c348bfc94b8a6885f68fefb2656"
+        },
+        {
+          "file": "ceremonies/graduation-2025/pages/page-05.1c817a5c5b.webp",
+          "page": 5,
+          "sourcePage": 5,
+          "title": "총장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "810414e1928e721337806f39835b6b6ddf40771c3c390311a8b8109bac4db37e"
+        },
+        {
+          "file": "ceremonies/graduation-2025/pages/page-06.1c817a5c5b.webp",
+          "page": 6,
+          "sourcePage": 6,
+          "title": "백형선 이사장 축하 메시지 · 이병구 후원이사장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "8df41c12eff4c0839e352eebc1848668b28fdfbeb8ba65e908b8206552f10c33"
+        },
+        {
+          "file": "ceremonies/graduation-2025/pages/page-07.1c817a5c5b.webp",
+          "page": 7,
+          "sourcePage": 7,
+          "title": "학장·부학장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "8038b2e7ab1dac99280d889e399e127f68f85dfdffb83eac186d286eed1157ba"
+        },
+        {
+          "file": "ceremonies/graduation-2025/pages/page-08.1c817a5c5b.webp",
+          "page": 8,
+          "sourcePage": 8,
+          "title": "학장·부학장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "14e816be644193642c358a29ec3110552d2f40144a6da0f8adfdc13f55ec7a77"
+        },
+        {
+          "file": "ceremonies/graduation-2025/pages/page-09.1c817a5c5b.webp",
+          "page": 9,
+          "sourcePage": 9,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "a1a88eed10b4b9b567d4e80d57a9a9c23ba7abc3191e19d27efd91a807d69560"
+        },
+        {
+          "file": "ceremonies/graduation-2025/pages/page-10.1c817a5c5b.webp",
+          "page": 10,
+          "sourcePage": 10,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "fe3920ad77d87bd03e5e1139f9fafc68a8cb87a4c0fb4643aa340efeaf8b96b3"
+        },
+        {
+          "file": "ceremonies/graduation-2025/pages/page-11.1c817a5c5b.webp",
+          "page": 11,
+          "sourcePage": 11,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "11b899c43f4aeda48c09246c23d9ad6414e077caa5493334c6064895d9369e02"
+        },
+        {
+          "file": "ceremonies/graduation-2025/pages/page-12.1c817a5c5b.webp",
+          "page": 12,
+          "sourcePage": 12,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "de0c04d4f00202cc59e28b350cf94b398da3ece7738b426eae5e56be82bef6ab"
+        },
+        {
+          "file": "ceremonies/graduation-2025/pages/page-13.1c817a5c5b.webp",
+          "page": 13,
+          "sourcePage": 20,
+          "title": "연간 보고",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "65f690aeb83523bcdb161849e1835918808c60e18f38bd76b0b9071e9bc3716c"
+        }
+      ],
+      "originalRendering": {
+        "source": "reviewed public PDF",
+        "format": "lossless WebP",
+        "scale": 1.8,
+        "sourcePdfSha256": "1c817a5c5b3b81f3174fda16eb42f67d05d27b9883b41b2b2bcb3724dd024283"
+      }
     },
     {
       "id": "admission-2026",
@@ -5475,7 +6262,123 @@
         }
       },
       "videos": [],
-      "photos": []
+      "photos": [],
+      "originalPages": [
+        {
+          "file": "ceremonies/graduation-2026/pages/page-01.12f25e47a7.webp",
+          "page": 1,
+          "sourcePage": 1,
+          "title": "표지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "96fd6d204ec895731c7e69cd1715190da85834cbd554422ff2c8807da052ec94"
+        },
+        {
+          "file": "ceremonies/graduation-2026/pages/page-02.12f25e47a7.webp",
+          "page": 2,
+          "sourcePage": 2,
+          "title": "비전과 목차",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "b19b9b674de2232cbb50b883009040a0ef36063ed81e7ffbb41aef4d5d2ef99d"
+        },
+        {
+          "file": "ceremonies/graduation-2026/pages/page-03.12f25e47a7.webp",
+          "page": 3,
+          "sourcePage": 3,
+          "title": "졸업감사예배 순서",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "20130ee778a02351d89ea5c31a58db8a802c4c206040c36b1a9f38ee64eac922"
+        },
+        {
+          "file": "ceremonies/graduation-2026/pages/page-04.12f25e47a7.webp",
+          "page": 4,
+          "sourcePage": 4,
+          "title": "졸업감사예배 순서",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "91a872f2203b175720476e83102ea69f5f14a2e5ef30d31e3eeaede6b4527976"
+        },
+        {
+          "file": "ceremonies/graduation-2026/pages/page-05.12f25e47a7.webp",
+          "page": 5,
+          "sourcePage": 5,
+          "title": "총장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "3866e1d06d4ad46731e54c81719ae1c4d64d5c27e24301ae368bdc7225dfd947"
+        },
+        {
+          "file": "ceremonies/graduation-2026/pages/page-06.12f25e47a7.webp",
+          "page": 6,
+          "sourcePage": 6,
+          "title": "백형선 이사장 축하 메시지 · 이병구 후원이사장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "34963405cbb53bde236d00cfbebd5b4d894a96cb6853c0ccee74d67be0b539c5"
+        },
+        {
+          "file": "ceremonies/graduation-2026/pages/page-07.12f25e47a7.webp",
+          "page": 7,
+          "sourcePage": 7,
+          "title": "학장·부학장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "edcbbf8c95d83e67ffc31ee662e3f2234aabc20ac212a70aa2941eeefd313509"
+        },
+        {
+          "file": "ceremonies/graduation-2026/pages/page-08.12f25e47a7.webp",
+          "page": 8,
+          "sourcePage": 8,
+          "title": "학장·부학장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "b72416c5a00c6e146d2b98379d59a82a7061dd8c65c41bd4f32aaf99037f2797"
+        },
+        {
+          "file": "ceremonies/graduation-2026/pages/page-09.12f25e47a7.webp",
+          "page": 9,
+          "sourcePage": 9,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "248a9286c8bd634200209dbc5b6bc645a8123da495640f4bc435fa78b53eb19d"
+        },
+        {
+          "file": "ceremonies/graduation-2026/pages/page-10.12f25e47a7.webp",
+          "page": 10,
+          "sourcePage": 10,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "2d691ca4c293a7607ddbc21e4a62d6ff6c3eb516bcad2a76753daa049add8d79"
+        },
+        {
+          "file": "ceremonies/graduation-2026/pages/page-11.12f25e47a7.webp",
+          "page": 11,
+          "sourcePage": 11,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "36f0b8db5fe691b4c1e220ea68f4a1b0cfec60e510b0d0dfcb0e240950f14cc0"
+        },
+        {
+          "file": "ceremonies/graduation-2026/pages/page-12.12f25e47a7.webp",
+          "page": 12,
+          "sourcePage": 18,
+          "title": "협력기관과 글로벌 네트워크",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "271b7e4f8f6e02eadba2deef84eba35722f0e22af55efa5645087a1dcbb25a1e"
+        }
+      ],
+      "originalRendering": {
+        "source": "reviewed public PDF",
+        "format": "lossless WebP",
+        "scale": 1.8,
+        "sourcePdfSha256": "12f25e47a73b4832a45591a79c428374e801a1ec38255eb0d6b22e86d9adbcf4"
+      }
     }
   ]
 }

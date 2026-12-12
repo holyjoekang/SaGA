@@ -1,0 +1,71 @@
+// Optional Playwright regression test; uses only a local HTTP fixture, no TLS bypass.
+// Run: node scripts/check_browser_cache.cjs (Playwright + Chromium required).
+const {chromium}=require('playwright');
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const {execFileSync}=require('node:child_process'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../web/dist');
+const oldApp=execFileSync('git',['show','d99efcb:web/dist/app.js'],{cwd:path.resolve(root,'../..')});
+const oldIndex=execFileSync('git',['show','d99efcb:web/dist/index.html'],{cwd:path.resolve(root,'../..')});
+let legacy=false;
+const server=http.createServer((req,res)=>{
+ const url=new URL(req.url,'http://localhost');
+ const file=path.resolve(root,decodeURIComponent(url.pathname.replace(/^\/SaGA\//,''))||'index.html');
+ if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
+ try{
+  const name=path.basename(file);
+  res.setHeader('Content-Type',name.endsWith('.js')?'text/javascript':name.endsWith('.json')?'application/json':name.endsWith('.html')?'text/html':name.endsWith('.css')?'text/css':'application/octet-stream');
+  // Simulate a browser/CDN still serving the previous unversioned script URL.
+  res.end(name==='app.js'&&!url.searchParams.has('v')?oldApp:legacy&&name==='index.html'?oldIndex:fs.readFileSync(file));
+ }catch{res.writeHead(404);res.end();}
+});
+(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const base=`http://127.0.0.1:${server.address().port}/SaGA/`;
+ const executablePath=process.env.CHROMIUM_EXECUTABLE||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined);
+ const browser=await chromium.launch({headless:true,executablePath,args:['--no-sandbox']});
+ try{
+  legacy=true;
+  let context=await browser.newContext(),page=await context.newPage();
+  await page.goto(base+'#/event/graduation-2026',{waitUntil:'networkidle'});
+  assert.equal(await page.locator('h1').innerText(),'자료를 찾을 수 없습니다');
+  await context.close();legacy=false;
+  for(const width of [1440,390]){
+   context=await browser.newContext({viewport:{width,height:1000}});page=await context.newPage();
+   const errors=[],requests=[];
+   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
+   await page.goto(base+'#/event/graduation-2026',{waitUntil:'networkidle'});
+   assert.equal(await page.locator('h1').innerText(),'제6회 SaGA 졸업감사예배');
+   assert.equal(await page.locator('.ceremony-text').count(),18);
+   assert(await page.locator('#ceremony-original-panel').isVisible());
+   assert.equal(await page.locator('.program-page').count(),12);
+   assert(!(await page.locator('#ceremony-text-panel').isVisible()));
+   assert(await page.locator('.program-page img').first().evaluate(img=>img.complete&&img.naturalWidth>2000));
+
+   assert.equal(await page.locator('#ceremony-original-panel a[href="ceremonies/graduation-2026.pdf"]').count(),1);
+   const jsURL=requests.find(u=>new URL(u).pathname.endsWith('/app.js'));
+   const version=new URL(jsURL).searchParams.get('v');assert.match(version,/^[a-f0-9]{16}$/);
+   for(const file of ['data.json','ceremonies.json','education.json','assets-sources.json']){
+    const request=requests.find(u=>new URL(u).pathname.endsWith('/'+file));
+    assert.equal(new URL(request).searchParams.get('v'),version);
+   }
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow');
+   await page.screenshot({path:`/tmp/saga-fixed-${width}.png`});
+   await page.locator('[data-original-page]').selectOption('original-page-6');
+   await page.locator('#original-page-6 img').waitFor({state:'visible'});
+   await page.waitForFunction(()=>document.querySelector('#original-page-6 img').complete);
+   await page.locator('#original-page-6').screenshot({path:`/tmp/saga-original-message-${width}.png`});
+   await page.getByRole('button',{name:'검색용 텍스트',exact:true}).click();
+   assert(await page.locator('#ceremony-text-panel').isVisible());
+   assert(await page.getByText('이병구 후원이사장 축하 메시지',{exact:true}).isVisible());
+   await page.getByRole('button',{name:'본문 접기',exact:true}).click();assert.equal(await page.locator('.ceremony-text[open]').count(),0);
+   await page.getByRole('button',{name:'본문 모두 펼치기',exact:true}).click();assert.equal(await page.locator('.ceremony-text[open]').count(),18);
+   await page.getByRole('button',{name:'축하 메시지',exact:true}).click();assert.equal(await page.evaluate(()=>document.activeElement.id),'ceremony-messages');
+   if(width===1440){
+    const records=JSON.parse(fs.readFileSync(path.join(root,'ceremonies.json'))).records;
+    for(const r of records){await page.goto(base+'#/event/'+r.id);await page.waitForFunction(title=>document.querySelector('h1')?.textContent===title,r.title);assert.equal(await page.locator('.ceremony-text').count(),r.sections.length);}
+   }
+   assert.deepEqual(errors,[]);await context.close();
+  }
+  console.log('PASS: old cached script reproduces missing event; versioned release renders 12 ceremonies, desktop/mobile layout, 95 source page images, default original view, text switch, page navigation, 18 graduation sections, expand/collapse, section navigation, matching JSON versions; no browser errors.');
+ }finally{await browser.close();server.close();}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1});

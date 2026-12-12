@@ -23,3 +23,16 @@ build_ceremony_pages(ROOT)
 print("Built 12 standalone ceremony HTML pages.")
 
 shutil.copyfile(ROOT/"web/education-records.json",ROOT/"web/dist/education.json")
+
+# GitHub Pages caches assets for ten minutes. Change their URLs on every content
+# release, including JSON-only edits, so an old app cannot hide newly added events.
+import hashlib
+dist=ROOT/'web/dist'
+release_files=['app.js','styles.css','data.json','ceremonies.json','education.json','assets-sources.json']
+release=hashlib.sha256(b'\0'.join((dist/name).read_bytes() for name in release_files)).hexdigest()[:16]
+css_version=hashlib.sha256((dist/'styles.css').read_bytes()).hexdigest()[:16]
+index=(dist/'index.html').read_text()
+index=re.sub(r'<script defer src="app\.js(?:\?v=[a-f0-9]+)?"(?: data-version="[a-f0-9]+")?></script>',f'<script defer src="app.js?v={release}" data-version="{release}"></script>',index)
+index=re.sub(r'href="styles\.css(?:\?v=[a-f0-9]+)?"',f'href="styles.css?v={css_version}"',index)
+(dist/'index.html').write_text(index)
+print(f'Versioned public assets: {release}')

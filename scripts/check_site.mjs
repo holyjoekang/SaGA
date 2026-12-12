@@ -1,5 +1,6 @@
 // Render public routes and exercise meaningful catalogue edge cases without a browser.
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -97,3 +98,32 @@ assert(!render("educationPage()").includes("교역자·직원·성도 AX Frontie
 assert(!render("aboutSite()").includes("교역자와 직원, 성도 가운데"));
 assert(render("aboutSite()").includes("직원·AX Frontier 교육은 아직 진행하지 않았습니다"));
 assert(render("educationPage()").includes("aria-current=\"page\""));
+
+// Script and data share a content-derived release URL, including JSON-only releases.
+const indexHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const releaseFiles=['app.js','styles.css','data.json','ceremonies.json','education.json','assets-sources.json'];
+const digest=createHash('sha256');
+releaseFiles.forEach((f,i)=>{if(i)digest.update(Buffer.from([0]));digest.update(fs.readFileSync(path.join(root,f)));});
+const release=digest.digest('hex').slice(0,16);
+assert(indexHtml.includes(`src="app.js?v=${release}" data-version="${release}"`));
+assert(source.includes("{cache:'no-cache'}"));
+assert(source.includes(".map(loadPublicJSON)"));
+console.log('PASS: content-versioned entry point and revalidated public JSON.');
+
+const originalRecords=ctx.ceremonyData.records.filter(c=>c.originalPages?.length);
+assert.equal(originalRecords.length,6);
+assert.equal(originalRecords.reduce((n,c)=>n+c.originalPages.length,0),95);
+for(const c of originalRecords){
+ assert.equal(c.originalPages.length,c.pdf.sourcePages.length);
+ assert.equal(c.originalRendering.sourcePdfSha256,c.pdf.sha256);
+ for(const p of c.originalPages){
+  assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,p.file))).digest('hex'),p.sha256);
+  assert.equal(p.sourcePage,c.pdf.sourcePages[p.page-1]);
+ }
+ const html=render(`eventDetail(${JSON.stringify(c.id)})`);
+ assert(html.includes('data-reading-panel="text" hidden'));
+ assert(html.includes(c.originalPages[0].file));
+ const standalone=fs.readFileSync(path.join(root,'ceremonies',c.id+'.html'),'utf8');
+ assert(standalone.includes(c.originalPages[0].file.replace('ceremonies/','')));
+}
+console.log('PASS: 6 original graduation viewers, 95 source image hashes and page mappings, HTML fallback.');
