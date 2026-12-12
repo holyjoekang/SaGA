@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- 단계: 재단형 1차 사이트에 연도×교육과정 자료 현황표 추가 및 공개 배포 완료.
+- 단계: 재단형 1차 사이트에 연도×교육과정 자료 현황표 추가 및 공개 배포 완료. GitHub Pages 배포 워크플로 추가(SAGA-005, 병합·Pages 설정 후 공개).
 - 배포: https://saga-spiritual-academy.sereneolive33.chatgpt.site (공개). 사용자 요청에 따라 공개 범위 전환 완료. 기존 기관 도메인은 변경하지 않음.
 - 공개 조사 스냅샷: 출처 185건, 공식 소식지 67건, 영상 게시물 74건, 사랑의교회 뉴스룸 21건, 기타 공식·벤치마크 12건, 외부 보도 11건.
 - ‘집현전’ 문맥: 소식지 21개에서 문자열 36회. 영상 전체 발화·이미지·PDF 전체 조사는 미완료.
@@ -56,6 +56,43 @@
 | 2026-09-09 | `6d8f9c6` | Create saga-ax-schedule.chanjun-park.html |
 
 <!-- HISTORY:START -->
+
+## 2026-12-12 (UTC+09:00) · SAGA-005 · GitHub Pages 공개 배포 워크플로
+
+### 요청과 목적
+- 사용자가 사이트를 GitHub 공개 주소로 공개해 달라고 요청했다. 목표 주소는 `https://holyjoekang.github.io/SaGA/`이다.
+- 기존 chatgpt.site 배포와 별도로, GitHub 저장소 자체에서 사이트를 공개한다.
+
+### 실제 변경과 결정
+1. `.github/workflows/pages.yml`을 추가했다. `main`의 사이트 관련 경로 변경 또는 수동 실행 시, 데이터 재생성 일치·`node --check`·`check_site.mjs` 검사를 통과한 뒤 `web/dist/`만 Pages 아티팩트로 업로드·배포한다.
+2. 배포 범위를 `web/dist/`로 한정했다. 저장소 루트·`docs/`·`SaGA AX/` 문서는 Pages에 올리지 않는다. Jekyll 처리를 끄기 위해 빌드 중 `.nojekyll`을 만든다.
+3. 사이트의 자산·데이터 요청은 모두 상대 경로이고 라우팅은 해시 URL이므로 `/SaGA/` 하위 경로에서 별도 수정 없이 동작한다고 판단했다(소스 확인 기준).
+4. 저장소는 공개(public) 상태이고 GitHub API의 `has_pages`가 true임을 확인했다. Pages Source 설정값은 이 환경에서 Pages API 접근이 차단되어 확인하지 못했다. Source가 GitHub Actions가 아니면 배포 단계가 실패하므로 사용자 설정이 필요하다.
+5. 기존 chatgpt.site 배포와 `web/deployment.json`은 변경하지 않았다.
+
+### 변경 파일
+| 파일 | 변경 내용 |
+|---|---|
+| `.github/workflows/pages.yml` | 검사 후 `web/dist`를 GitHub Pages로 배포 |
+| `web/README.md` | Pages 배포 방식·필요 설정·범위 |
+| `README.md` | GitHub Pages 공개 주소 안내 |
+| `readmd.md` | 본 이력 |
+
+### 검증 결과
+- `python3 scripts/check_repository.py --base 016ca9bbe6323167d3200e0399322cd602863ca9` 통과(출처 185, 발췌 36, 이력 유효).
+- `python3 scripts/build_site.py` 후 `data.json` 차이 없음, `node --check web/dist/app.js`·`node scripts/check_site.mjs` 통과, `git diff --check` 통과, 워크플로 YAML 구문 확인.
+- 실제 Pages 배포 성공과 공개 주소 응답은 이 환경의 네트워크 정책상 `holyjoekang.github.io` 접근이 막혀 확인하지 않았다. 병합 후 Actions 실행 결과로 확인해야 한다.
+
+### 남은 과제
+- 저장소 Settings → Pages → Source를 GitHub Actions로 설정(미설정 시).
+- 병합 후 Pages 워크플로 성공과 `https://holyjoekang.github.io/SaGA/` 실제 화면 확인.
+- 실제 브라우저·모바일 QA는 SAGA-004에 이어 여전히 미완료.
+
+### Git 연결
+- 기준 커밋: `016ca9bbe6323167d3200e0399322cd602863ca9`.
+- 대상 저장소: `https://github.com/holyjoekang/SaGA`, 작업 브랜치 `pages-deploy` → `main` PR.
+- 포함 커밋은 `git log -- readmd.md`로 확인한다.
+
 
 ## 2026-12-12 (UTC+09:00) · SAGA-004 · 연도×교육과정 현황표 및 공개 전환
 

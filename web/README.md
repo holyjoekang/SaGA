@@ -27,7 +27,11 @@ python3 scripts/check_repository.py --base <변경전-SHA>
 
 Node 검사에는 실제 브라우저 엔진이 없다. 화면·키보드·모바일 검증을 대체하지 않는다. GitHub Actions는 데이터·이력과 사이트 검사를 실행한다.
 
-호스팅 디렉터리는 `dist/`다. Sites 배포에서는 이 폴더와 해당 Site ID를 선언하는 `.openai/hosting.json`을 사용한다. GitHub 저장소를 프로젝트의 소스 기준으로 유지하며, 별도 Sites 소스 저장소는 배포용이다.
+호스팅 디렉터리는 `dist/`다.
+
+**GitHub Pages**: `.github/workflows/pages.yml`이 `main`의 `web/**` 등 사이트 관련 변경 시(또는 수동 실행 시) 데이터 재생성 일치·문법·사이트 검사를 통과한 `web/dist/`만 업로드하여 https://holyjoekang.github.io/SaGA/ 에 배포한다. 저장소 Settings → Pages → Build and deployment의 Source가 **GitHub Actions**여야 한다. 모든 경로가 상대 경로·해시 URL이므로 `/SaGA/` 하위 경로에서 동작한다. 저장소 루트나 `docs/`·`SaGA AX/` 등 다른 폴더는 Pages에 올리지 않는다.
+
+Sites 배포에서는 이 폴더와 해당 Site ID를 선언하는 `.openai/hosting.json`을 사용한다. GitHub 저장소를 프로젝트의 소스 기준으로 유지하며, 별도 Sites 소스 저장소는 배포용이다.
 
 ## 연도 × 교육과정 현황표
 

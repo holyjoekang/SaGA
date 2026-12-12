@@ -2,7 +2,7 @@
 
 사랑글로벌아카데미의 배움·사역·사람·기록을 연결하기 위한 설계 및 연구 저장소입니다. **1차 웹사이트를 구현했습니다.** 재단 소개·교육과정·공개 자료 185건·주요 행사·인물·기관을 연결합니다. 배포 정보는 [웹사이트 운영 안내](web/README.md)와 [배포 기록](web/deployment.json)에 기록합니다.
 
-[1차 검토 사이트 열기](https://saga-spiritual-academy.sereneolive33.chatgpt.site) — 현재 공개 사이트입니다. 홈 및 자료실의 연도×교육과정 현황표에서 원하는 자료목록으로 바로 이동할 수 있습니다. 실제 브라우저 화면 검증은 미리보기 환경 연결 문제로 미완료이며 기능·데이터 검사는 통과했습니다.
+[GitHub Pages 공개 주소](https://holyjoekang.github.io/SaGA/) — `main` 반영 후 GitHub Actions로 배포됩니다(저장소 Pages Source를 GitHub Actions로 설정 필요). 기존 [chatgpt.site 공개 사이트](https://saga-spiritual-academy.sereneolive33.chatgpt.site)도 유지됩니다. 홈 및 자료실의 연도×교육과정 현황표에서 원하는 자료목록으로 바로 이동할 수 있습니다. 실제 브라우저 화면 검증은 미리보기 환경 연결 문제로 미완료이며 기능·데이터 검사는 통과했습니다.
 
 ## 먼저 읽기
 
