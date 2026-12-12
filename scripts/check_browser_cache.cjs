@@ -60,12 +60,36 @@ const server=http.createServer((req,res)=>{
    await page.getByRole('button',{name:'본문 접기',exact:true}).click();assert.equal(await page.locator('.ceremony-text[open]').count(),0);
    await page.getByRole('button',{name:'본문 모두 펼치기',exact:true}).click();assert.equal(await page.locator('.ceremony-text[open]').count(),18);
    await page.getByRole('button',{name:'축하 메시지',exact:true}).click();assert.equal(await page.evaluate(()=>document.activeElement.id),'ceremony-messages');
-   if(width===1440){
-    const records=JSON.parse(fs.readFileSync(path.join(root,'ceremonies.json'))).records;
-    for(const r of records){await page.goto(base+'#/event/'+r.id);await page.waitForFunction(title=>document.querySelector('h1')?.textContent===title,r.title);assert.equal(await page.locator('.ceremony-text').count(),r.sections.length);}
+   const records=JSON.parse(fs.readFileSync(path.join(root,'ceremonies.json'))).records;
+   for(const r of records){
+    await page.goto(base+'#/event/'+r.id);
+    await page.waitForFunction(title=>document.querySelector('h1')?.textContent===title,r.title);
+    assert.equal(await page.locator('.ceremony-text').count(),r.sections.length);
+    assert(await page.locator('#ceremony-original-panel').isVisible());
+    assert.equal(await page.locator('.program-page').count(),r.originalPages.length);
+    assert(await page.locator('.original-intro h2').innerText().then(t=>t.includes(r.kind==='입학'?'입학감사예배':r.kind==='졸업'?'졸업감사예배':'개교감사예배')));
+    if(r.kind!=='졸업'){
+     await page.locator('[data-original-page]').selectOption('original-page-'+r.originalPages.length);
+     const last=page.locator('.program-page img').last();
+     await last.waitFor({state:'visible'});
+     await page.waitForFunction(()=>{const a=[...document.querySelectorAll('.program-page img')].at(-1);return a.complete&&a.naturalWidth>0;});
+     assert.equal(await last.getAttribute('src'),r.originalPages.at(-1).file);
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'admission horizontal overflow');
+     if(['admission-2022','admission-2026'].includes(r.id))await page.locator('.program-page').last().screenshot({path:`/tmp/saga-${r.id}-${width}.png`});
+     await page.getByRole('button',{name:'검색용 텍스트',exact:true}).click();
+     assert(await page.locator('#ceremony-text-panel').isVisible());
+     await page.getByRole('button',{name:'원본 순서지',exact:true}).click();
+     assert(await page.locator('#ceremony-original-panel').isVisible());
+    }
+   }
+   for(const id of ['admission-2022','admission-2026']){
+    await page.goto(base+'ceremonies/'+id+'.html');
+    assert.equal(await page.locator('.program-page').count(),records.find(r=>r.id===id).originalPages.length);
+    await page.locator('.original-text-fallback summary').click();
+    assert(await page.locator('.original-text-fallback .ceremony-text').first().isVisible());
    }
    assert.deepEqual(errors,[]);await context.close();
   }
-  console.log('PASS: old cached script reproduces missing event; versioned release renders 12 ceremonies, desktop/mobile layout, 95 source page images, default original view, text switch, page navigation, 18 graduation sections, expand/collapse, section navigation, matching JSON versions; no browser errors.');
+  console.log('PASS: old cached script reproduces missing event; versioned release renders 12 ceremonies, desktop/mobile layout, 124 source page images; all entrance/opening program navigation, image loading and text switching, default original view, text switch, page navigation, 18 graduation sections, expand/collapse, section navigation, matching JSON versions; no browser errors.');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});

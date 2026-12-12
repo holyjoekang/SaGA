@@ -111,8 +111,8 @@ assert(source.includes(".map(loadPublicJSON)"));
 console.log('PASS: content-versioned entry point and revalidated public JSON.');
 
 const originalRecords=ctx.ceremonyData.records.filter(c=>c.originalPages?.length);
-assert.equal(originalRecords.length,6);
-assert.equal(originalRecords.reduce((n,c)=>n+c.originalPages.length,0),95);
+assert.equal(originalRecords.length,12);
+assert.equal(originalRecords.reduce((n,c)=>n+c.originalPages.length,0),124);
 for(const c of originalRecords){
  assert.equal(c.originalPages.length,c.pdf.sourcePages.length);
  assert.equal(c.originalRendering.sourcePdfSha256,c.pdf.sha256);
@@ -126,4 +126,4 @@ for(const c of originalRecords){
  const standalone=fs.readFileSync(path.join(root,'ceremonies',c.id+'.html'),'utf8');
  assert(standalone.includes(c.originalPages[0].file.replace('ceremonies/','')));
 }
-console.log('PASS: 6 original graduation viewers, 95 source image hashes and page mappings, HTML fallback.');
+console.log('PASS: 12 original ceremony viewers, 124 source image hashes and page mappings, HTML fallback.');

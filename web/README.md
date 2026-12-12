@@ -56,7 +56,7 @@ Sites 배포에서는 이 폴더와 해당 Site ID를 선언하는 `.openai/host
 
 - `ceremony-records.json`: 12개 예배의 공개 본문, 행사일, 원문 파일명·페이지, PDF 해시와 편집 범위.
 - `dist/ceremonies/`: 독립 HTML 12개, 공개용 PDF 12개, 2026 입학 사진 2개. 원본 명단·영상 파일은 넣지 않는다.
-- `dist/ceremonies/graduation-*/pages/`: 2021–2026년 졸업 순서지의 공개 면 95개. 사진·글꼴·지면 배치를 보존한 무손실 WebP이며, 졸업 상세의 기본 화면에 표시한다. 이미지 클릭으로 확대하고 ‘검색용 텍스트’ 버튼으로 본문을 전환한다.
+- `dist/ceremonies/*/pages/`: 2021–2026년 개교·입학·졸업 순서지의 공개 면 124개(입학·개교 29개, 졸업 95개). 사진·글꼴·지면 배치를 보존한 무손실 WebP이며, 12개 예배 상세의 기본 화면에 표시한다. 이미지 클릭으로 확대하고 ‘검색용 텍스트’ 버튼으로 본문을 전환한다.
 - `scripts/build_ceremony_pages.py`: JavaScript 없이 읽을 수 있는 HTML 생성. 메인 사이트는 `#/event/<id>`에서 목차·펼치기·검색·인물 연결을 제공한다.
 - `ceremony-photo-sources.json`: 사진 출처 및 메타데이터 제거 기록.
 - `education-records.json`: AX 예정안과 공식 공익강좌 4개. `#/education`에서 확인.
@@ -66,7 +66,7 @@ Sites 배포에서는 이 폴더와 해당 Site ID를 선언하는 `.openai/host
 
 ## 원본 순서지 화면과 캐시 갱신
 
-공개 검토가 끝난 PDF를 바꿀 때만 PyMuPDF와 Pillow가 설치된 환경에서 `python3 scripts/render_ceremony_pages.py`를 실행한다. 입력 PDF 해시를 확인하고, 렌더링 이미지와 WebP의 RGB 픽셀이 같은지 검사한다. 페이지 번호·원문 면·크기·SHA-256을 자료 JSON에 저장한다. 비공개 원본을 직접 읽지 않으며 제거된 면과 개인정보를 복구하지 않는다. 변환 뒤 `python3 scripts/build_site.py`와 사이트 검사를 실행한다. 일반 CI 빌드는 이미 검토하여 커밋한 이미지로 HTML을 생성하므로 PDF 변환 패키지가 필요 없다.
+공개 검토가 끝난 PDF를 바꿀 때만 PyMuPDF와 Pillow가 설치된 환경에서 `python3 scripts/render_ceremony_pages.py`를 실행한다. `python3 scripts/render_ceremony_pages.py admission-2022 admission-2026`처럼 행사 ID를 지정하면 해당 자료만 다시 생성한다. 입력 PDF 해시를 확인하고, 렌더링 이미지와 WebP의 RGB 픽셀이 같은지 검사한다. 페이지 번호·원문 면·크기·SHA-256을 자료 JSON에 저장한다. 비공개 원본을 직접 읽지 않으며 제거된 면과 개인정보를 복구하지 않는다. 변환 뒤 `python3 scripts/build_site.py`와 사이트 검사를 실행한다. 일반 CI 빌드는 이미 검토하여 커밋한 이미지로 HTML을 생성하므로 PDF 변환 패키지가 필요 없다.
 
 빌드는 JS·CSS·공개 JSON 내용으로 버전을 계산한다. `index.html`의 실행 파일과 실행 파일이 요청하는 JSON에 같은 버전을 붙이고, CSS에는 CSS 내용 해시를 붙인다. 따라서 JSON만 바뀌어도 이전 캐시 주소를 재사용하지 않는다. 배포 직후 이전 index를 보고 있는 방문자에게는 `?v=<배포 버전>#/event/graduation-2026` 주소를 안내할 수 있다. 새 이미지 이름에는 원본 PDF 해시가 포함된다.
 

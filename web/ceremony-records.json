@@ -428,7 +428,105 @@
           "sourceId": "video-post_703"
         }
       ],
-      "photos": []
+      "photos": [],
+      "originalPages": [
+        {
+          "file": "ceremonies/opening-2021/pages/page-01.abb1b48289.webp",
+          "page": 1,
+          "sourcePage": 1,
+          "title": "표지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "5b974db50e6b9691e7d9fe53974b5dbe2eee8d64559fe10b16ccfc7cd1dbfc78"
+        },
+        {
+          "file": "ceremonies/opening-2021/pages/page-02.abb1b48289.webp",
+          "page": 2,
+          "sourcePage": 2,
+          "title": "비전과 목차",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "b14dadfc4ea2daf055fe60b8a752f03cc5e5372700df35260eac2dc71f155b8f"
+        },
+        {
+          "file": "ceremonies/opening-2021/pages/page-03.abb1b48289.webp",
+          "page": 3,
+          "sourcePage": 3,
+          "title": "개교감사예배 순서",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "93f6a3d610c8078a0e838a9b6735f1fe8777ba59fdf29472acbb6de058a97233"
+        },
+        {
+          "file": "ceremonies/opening-2021/pages/page-04.abb1b48289.webp",
+          "page": 4,
+          "sourcePage": 4,
+          "title": "총장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "a12faf2f97c4dc6a427c135c80186b9a383b81b26574ee2dd72ec8f42244ced9"
+        },
+        {
+          "file": "ceremonies/opening-2021/pages/page-05.abb1b48289.webp",
+          "page": 5,
+          "sourcePage": 5,
+          "title": "축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "e35a37a42b31b18eae8d0f8ee5ed5acfe181c0531adc3ca078dd6f51d1ef3df3"
+        },
+        {
+          "file": "ceremonies/opening-2021/pages/page-06.abb1b48289.webp",
+          "page": 6,
+          "sourcePage": 6,
+          "title": "학장 축하 메시지",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "46ca31d133072c3456bbb26c2316c8b1a6a147972f7a8753c05779a8568489a4"
+        },
+        {
+          "file": "ceremonies/opening-2021/pages/page-07.abb1b48289.webp",
+          "page": 7,
+          "sourcePage": 7,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "3f57c84bd0a34cb22e78bda311ec432409c1f113e0d536191b59843af6701d92"
+        },
+        {
+          "file": "ceremonies/opening-2021/pages/page-08.abb1b48289.webp",
+          "page": 8,
+          "sourcePage": 8,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "c86c12724463fa8f1afcb7ad983ea0b450e12514c4d3dca9f8695aae91c7d844"
+        },
+        {
+          "file": "ceremonies/opening-2021/pages/page-09.abb1b48289.webp",
+          "page": 9,
+          "sourcePage": 9,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "885e19ec208f044d22840975f1469d6533aafb6f0488110077b251c77156ea84"
+        },
+        {
+          "file": "ceremonies/opening-2021/pages/page-10.abb1b48289.webp",
+          "page": 10,
+          "sourcePage": 10,
+          "title": "교수진 소개",
+          "width": 2143,
+          "height": 1516,
+          "sha256": "aae99854430c80a29a21179edfd712779486cdc1d3ce7f7b9054276893c26ef6"
+        }
+      ],
+      "originalRendering": {
+        "source": "reviewed public PDF",
+        "format": "lossless WebP",
+        "scale": 1.8,
+        "sourcePdfSha256": "abb1b48289b7777a61671f0e78fd21503f12e8611ed5e0f76dd731ee1a1b1856"
+      }
     },
     {
       "id": "graduation-2021",
@@ -1264,7 +1362,46 @@
           "sourceId": "video-post_3138"
         }
       ],
-      "photos": []
+      "photos": [],
+      "originalPages": [
+        {
+          "file": "ceremonies/admission-2022/pages/page-01.5c8893b2e7.webp",
+          "page": 1,
+          "sourcePage": 1,
+          "title": "표지",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "258c6f05c4c74aed3fce1f12bbd941718449bcb74697c65286085600f8e2822d"
+        },
+        {
+          "file": "ceremonies/admission-2022/pages/page-02.5c8893b2e7.webp",
+          "page": 2,
+          "sourcePage": 2,
+          "title": "입학감사예배 순서",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "98bf2cfa30cc225fec1ad7b4c33bc9020d1e591d7fff99fa69c0529e76bc43af"
+        },
+        {
+          "file": "ceremonies/admission-2022/pages/page-03.5c8893b2e7.webp",
+          "page": 3,
+          "sourcePage": 3,
+          "title": "축하 인사·입학 선포·찬송과 안내",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "3a06d50fe66f7870bf8b772f6228adf9595bdbf838706332aea23091c43cf55d"
+        }
+      ],
+      "originalRendering": {
+        "source": "reviewed public PDF",
+        "format": "lossless WebP",
+        "scale": 1.8,
+        "sourcePdfSha256": "5c8893b2e7ff3a7d22a4d5be39abda3e13675054de2f10a75a37b446fd75e975"
+      },
+      "originalPageTitles": {
+        "2": "입학감사예배 순서",
+        "3": "축하 인사·입학 선포·찬송과 안내"
+      }
     },
     {
       "id": "graduation-2022",
@@ -2790,7 +2927,51 @@
         "sourcePageCount": 8
       },
       "videos": [],
-      "photos": []
+      "photos": [],
+      "originalPages": [
+        {
+          "file": "ceremonies/admission-2023/pages/page-01.061e40f274.webp",
+          "page": 1,
+          "sourcePage": 1,
+          "title": "표지",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "05de9128b07b4d9a915fe848d328726257371315d4dd0808733d3bffeab997c5"
+        },
+        {
+          "file": "ceremonies/admission-2023/pages/page-02.061e40f274.webp",
+          "page": 2,
+          "sourcePage": 2,
+          "title": "예배 순서",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "a25b7c23b517e49b0cf3fe94b27f4d21023f2ef82ade45aba3f5ec452b9f7600"
+        },
+        {
+          "file": "ceremonies/admission-2023/pages/page-03.061e40f274.webp",
+          "page": 3,
+          "sourcePage": 3,
+          "title": "예배 순서",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "aa213159f1a73cdf45f88217c42f59014dfa5d99211b55e766dae57d242c5a1c"
+        },
+        {
+          "file": "ceremonies/admission-2023/pages/page-04.061e40f274.webp",
+          "page": 4,
+          "sourcePage": 8,
+          "title": "헌약과 예배 안내",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "e23b52f3aabbe20adac8178c2228841e4b62a06199e0efb0fae1388fbbf054f9"
+        }
+      ],
+      "originalRendering": {
+        "source": "reviewed public PDF",
+        "format": "lossless WebP",
+        "scale": 1.8,
+        "sourcePdfSha256": "061e40f2748745df12438b04f714407f511c997a4d6610b96371962d87109ca3"
+      }
     },
     {
       "id": "graduation-2023",
@@ -3752,7 +3933,51 @@
         "sourcePageCount": 8
       },
       "videos": [],
-      "photos": []
+      "photos": [],
+      "originalPages": [
+        {
+          "file": "ceremonies/admission-2024/pages/page-01.ed72b7e7f6.webp",
+          "page": 1,
+          "sourcePage": 1,
+          "title": "표지",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "e7292b6205e84075ef9102a0d81362efae1b8b97609f252ad67455a11d592f8e"
+        },
+        {
+          "file": "ceremonies/admission-2024/pages/page-02.ed72b7e7f6.webp",
+          "page": 2,
+          "sourcePage": 2,
+          "title": "예배 순서",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "1db8c728428db1ea9d7cce02bc255d25c047881805f279b9349279f94bd0e3c8"
+        },
+        {
+          "file": "ceremonies/admission-2024/pages/page-03.ed72b7e7f6.webp",
+          "page": 3,
+          "sourcePage": 3,
+          "title": "예배 순서",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "c526363f294c3adefef61de9fd900e0108b6240127ed20b7a23f5e839b640f56"
+        },
+        {
+          "file": "ceremonies/admission-2024/pages/page-04.ed72b7e7f6.webp",
+          "page": 4,
+          "sourcePage": 8,
+          "title": "헌약과 예배 안내",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "4a198aa6458ff78e4107910a01aa8e896bcdc505e0b5625893a5d52d334d94f3"
+        }
+      ],
+      "originalRendering": {
+        "source": "reviewed public PDF",
+        "format": "lossless WebP",
+        "scale": 1.8,
+        "sourcePdfSha256": "ed72b7e7f60ff434dd658259fb46b8132b4c50d3e7de856ad79849e284b56e9a"
+      }
     },
     {
       "id": "graduation-2024",
@@ -4661,7 +4886,51 @@
         "sourcePageCount": 8
       },
       "videos": [],
-      "photos": []
+      "photos": [],
+      "originalPages": [
+        {
+          "file": "ceremonies/admission-2025/pages/page-01.2218b3e90c.webp",
+          "page": 1,
+          "sourcePage": 1,
+          "title": "표지",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "6d7ea55d9be1eb256fd0c80627b530125a27499451432ee05ed3f69c4bd9980d"
+        },
+        {
+          "file": "ceremonies/admission-2025/pages/page-02.2218b3e90c.webp",
+          "page": 2,
+          "sourcePage": 2,
+          "title": "예배 순서",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "84fbc7dc780134f70b031785244a857d41a028d860cd68b39cb924e58f590d1f"
+        },
+        {
+          "file": "ceremonies/admission-2025/pages/page-03.2218b3e90c.webp",
+          "page": 3,
+          "sourcePage": 3,
+          "title": "예배 순서",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "570d9208197af22065344b3dd797022f5c36219ac9b3b987b4e0a9edebf90bd8"
+        },
+        {
+          "file": "ceremonies/admission-2025/pages/page-04.2218b3e90c.webp",
+          "page": 4,
+          "sourcePage": 8,
+          "title": "헌약과 예배 안내",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "8f8db1cdc3242bc250bbfbfb942192a3c1dfe8a76bd8025edc94659e267430e6"
+        }
+      ],
+      "originalRendering": {
+        "source": "reviewed public PDF",
+        "format": "lossless WebP",
+        "scale": 1.8,
+        "sourcePdfSha256": "2218b3e90c941f0fb0d463fe58173cf2031b4f6a9f63aff3daa3aefcc96780d6"
+      }
     },
     {
       "id": "graduation-2025",
@@ -5672,7 +5941,51 @@
           "file": "ceremonies/admission-2026-congregation.jpg",
           "caption": "2026년 입학감사예배 · 안아주심의 본당"
         }
-      ]
+      ],
+      "originalPages": [
+        {
+          "file": "ceremonies/admission-2026/pages/page-01.7d477a9d93.webp",
+          "page": 1,
+          "sourcePage": 1,
+          "title": "표지",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "3a6369b3274d057ce27357a69ba14babd1e382cc5454b11707c8b37f0d10d64c"
+        },
+        {
+          "file": "ceremonies/admission-2026/pages/page-02.7d477a9d93.webp",
+          "page": 2,
+          "sourcePage": 2,
+          "title": "예배 순서",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "188333b7ffdf7b2b7c6b548e0b7db7219d303a88d7315aa873cc94f7055fd28e"
+        },
+        {
+          "file": "ceremonies/admission-2026/pages/page-03.7d477a9d93.webp",
+          "page": 3,
+          "sourcePage": 3,
+          "title": "예배 순서",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "7e0dc0c9800490ba45a95d429ffb01fb501ef5a7bc225f24b9c5ea41c39284a5"
+        },
+        {
+          "file": "ceremonies/admission-2026/pages/page-04.7d477a9d93.webp",
+          "page": 4,
+          "sourcePage": 8,
+          "title": "헌약과 예배 안내",
+          "width": 1072,
+          "height": 1516,
+          "sha256": "71916acfef58925df297ab704b4e7e5f61bdd24d0d38445d1277a9c6d7e6e453"
+        }
+      ],
+      "originalRendering": {
+        "source": "reviewed public PDF",
+        "format": "lossless WebP",
+        "scale": 1.8,
+        "sourcePdfSha256": "7d477a9d9329663a62975c3ec2c4c8976fb932a32c12dbad3548394f791a50ca"
+      }
     },
     {
       "id": "graduation-2026",
